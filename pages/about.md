@@ -1,18 +1,16 @@
 ---
 title: "ברוכים הבאים לקריט"
-date: "2024-02-08T10:54:44"
-modified: "2026-09-19T09:29:17"
+date: "2024-02-08T10:54:44+00:00"
+modified: "2026-09-19T09:29:17+03:00"
 status: "publish"
 type: "page"
 wp_id: 1
 wp_slug: "about"
-url: "https://crit.blog/about/"
+url: "http://crit.blog/about/"
 categories: []
 tags: []
-featured_media_id: null
-featured_media_url: null
-comment_status: "closed"
-excerpt: ""
+featured_image: null
+excerpt: "אני מפרסם פה כתיבה שלי, כנסו. משתדל להציע נקודת מבט קצת שונה על אירועים אקטואליים ועל מגמות שאני מוצא בהן עניין. חלק מהקטעים פרסמתי גם במקומות אחרים. אשמח לקבל מכם פידבק, שלחו הודעה לכתובת המייל שלי למטה. מנשה אייבס, כשאני לא כאן אני מנהל אופרציה עסקית בחברת סטרטאפ. לשעבר יועץ פרלמנטרי של חבר כנסת. בוגר […]"
 ---
 
 # ברוכים הבאים לקריט
