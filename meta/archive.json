@@ -1,0 +1,360 @@
+{
+  "site": {
+    "blog_id": 229131712,
+    "name": "Crit",
+    "description": "Think, Critique, Repeat.",
+    "primary_domain": "crit.blog",
+    "wordpress_com_url": "https://menashe1948gmailcom.wordpress.com",
+    "platform": "WordPress.com Simple",
+    "language": "he",
+    "created_date": "2024-02-08 10:54:44",
+    "author_id": 174077844
+  },
+  "items": [
+    {
+      "kind": "pages",
+      "id": 1,
+      "title": "ברוכים הבאים לקריט",
+      "date": "2024-02-08T10:54:44",
+      "modified": "2026-09-19T09:29:17",
+      "status": "publish",
+      "categories": [],
+      "url": "https://crit.blog/about/",
+      "file": "pages/about.md",
+      "bytes": 3272
+    },
+    {
+      "kind": "posts",
+      "id": 91,
+      "title": "Smart Contracts – Transforming Markets For Lemons Into Markets For Lemonade",
+      "date": "2023-12-31T16:18:55",
+      "modified": "2025-03-27T22:11:45",
+      "status": "publish",
+      "categories": [
+        "טכנולוגיה",
+        "משפט"
+      ],
+      "url": "https://crit.blog/2023/12/31/smart-contracts-transforming-markets-for-lemons-into-markets-for-lemonade/",
+      "file": "posts/2023-12-31-smart-contracts-transforming-markets-for-lemons-into-markets-for-lemon.md",
+      "bytes": 1188
+    },
+    {
+      "kind": "posts",
+      "id": 98,
+      "title": "החוזה החכם בראי האוטונומיה – חבר או אויב?",
+      "date": "2024-01-01T16:30:32",
+      "modified": "2026-09-19T09:40:55",
+      "status": "publish",
+      "categories": [
+        "טכנולוגיה",
+        "משפט"
+      ],
+      "url": "https://crit.blog/2024/01/01/%d7%94%d7%97%d7%95%d7%96%d7%94-%d7%94%d7%97%d7%9b%d7%9d-%d7%91%d7%a8%d7%90%d7%99-%d7%94%d7%90%d7%95%d7%98%d7%95%d7%a0%d7%95%d7%9e%d7%99%d7%94-%d7%97%d7%91%d7%a8-%d7%90%d7%95-%d7%90%d7%95/",
+      "file": "posts/2024-01-01-החוזה-החכם-בראי-האוטונומיה-חבר-או-או.md",
+      "bytes": 1825
+    },
+    {
+      "kind": "posts",
+      "id": 67,
+      "title": "למה אין ממשלת אחדות?",
+      "date": "2024-02-09T15:45:05",
+      "modified": "2024-03-26T14:24:49",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2024/02/09/%d7%9c%d7%9e%d7%94-%d7%90%d7%99%d7%9f-%d7%9e%d7%9e%d7%a9%d7%9c%d7%aa-%d7%90%d7%97%d7%93%d7%95%d7%aa/",
+      "file": "posts/2024-02-09-למה-אין-ממשלת-אחדות.md",
+      "bytes": 3106
+    },
+    {
+      "kind": "posts",
+      "id": 37,
+      "title": "על שפנים ומפגינים: מתווה אפשרי לפשרה",
+      "date": "2024-02-09T17:20:01",
+      "modified": "2024-02-10T16:42:02",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2024/02/09/%d7%a2%d7%9c-%d7%a9%d7%a4%d7%a0%d7%99%d7%9d-%d7%95%d7%9e%d7%a4%d7%92%d7%99%d7%a0%d7%99%d7%9d-%d7%9e%d7%aa%d7%95%d7%95%d7%94-%d7%90%d7%a4%d7%a9%d7%a8%d7%99-%d7%9c%d7%a4%d7%a9%d7%a8%d7%94/",
+      "file": "posts/2024-02-09-על-שפנים-ומפגינים-מתווה-אפשרי-לפשרה.md",
+      "bytes": 8722
+    },
+    {
+      "kind": "posts",
+      "id": 43,
+      "title": "איך לשכנע את השמאל לתמוך ברפורמה המשפטית",
+      "date": "2024-02-09T17:30:33",
+      "modified": "2024-02-10T16:41:48",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית",
+        "משפט"
+      ],
+      "url": "https://crit.blog/2024/02/09/%d7%90%d7%99%d7%9a-%d7%9c%d7%a9%d7%9b%d7%a0%d7%a2-%d7%90%d7%aa-%d7%94%d7%a9%d7%9e%d7%90%d7%9c-%d7%9c%d7%aa%d7%9e%d7%95%d7%9a-%d7%91%d7%a8%d7%a4%d7%95%d7%a8%d7%9e%d7%94/",
+      "file": "posts/2024-02-09-איך-לשכנע-את-השמאל-לתמוך-ברפורמה.md",
+      "bytes": 11835
+    },
+    {
+      "kind": "posts",
+      "id": 101,
+      "title": "״אל אקצא בסכנה״ - המזרח התיכון בוער בגלל שישראל פוגעת במסגד אל אקצא?",
+      "date": "2024-02-09T17:37:52",
+      "modified": "2025-03-28T13:17:08",
+      "status": "publish",
+      "categories": [
+        "מזרח תיכון"
+      ],
+      "url": "https://crit.blog/2024/02/09/%d7%b4%d7%90%d7%9c-%d7%90%d7%a7%d7%a6%d7%90-%d7%91%d7%a1%d7%9b%d7%a0%d7%94%d7%b4-%d7%94%d7%9e%d7%96%d7%a8%d7%97-%d7%94%d7%aa%d7%99%d7%9b%d7%95%d7%9f-%d7%91%d7%95%d7%a2%d7%a8-%d7%91%d7%92%d7%9c%d7%9c-2/",
+      "file": "posts/2024-02-09-״אל-אקצא-בסכנה״-המזרח-התיכון-בוער-בגלל-2.md",
+      "bytes": 8765
+    },
+    {
+      "kind": "posts",
+      "id": 34,
+      "title": "כשאנחנו בעצמנו לא יודעים מי האויב, מה אנחנו רוצים מהשופטים בהאג?",
+      "date": "2024-02-09T17:38:10",
+      "modified": "2024-10-07T13:36:21",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2024/02/09/%d7%9b%d7%a9%d7%90%d7%a0%d7%97%d7%a0%d7%95-%d7%91%d7%a2%d7%a6%d7%9e%d7%a0%d7%95-%d7%9c%d7%90-%d7%99%d7%95%d7%93%d7%a2%d7%99%d7%9d-%d7%9e%d7%99-%d7%94%d7%90%d7%95%d7%99%d7%91-%d7%9e%d7%94-%d7%90%d7%a0/",
+      "file": "posts/2024-02-09-כשאנחנו-בעצמנו-לא-יודעים-מי-האויב-מה-אנ.md",
+      "bytes": 9387
+    },
+    {
+      "kind": "posts",
+      "id": 241,
+      "title": "התלמידיכם יצאו למלחמה ואתם תאכילו את האויב?",
+      "date": "2024-03-11T19:59:14",
+      "modified": "2024-03-11T20:01:47",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2024/03/11/%d7%94%d7%aa%d7%9c%d7%9e%d7%99%d7%93%d7%99%d7%9b%d7%9d-%d7%99%d7%a6%d7%90%d7%95-%d7%9c%d7%9e%d7%9c%d7%97%d7%9e%d7%94-%d7%95%d7%90%d7%aa%d7%9d-%d7%aa%d7%90%d7%9b%d7%99%d7%9c%d7%95-%d7%90%d7%aa-%d7%94/",
+      "file": "posts/2024-03-11-התלמידיכם-יצאו-למלחמה-ואתם-תאכילו-את-ה.md",
+      "bytes": 10072
+    },
+    {
+      "kind": "posts",
+      "id": 252,
+      "title": "כדי לנצח לא צריך להגביר ווליום – צריך להחליף דיסקט",
+      "date": "2024-03-26T14:15:05",
+      "modified": "2025-03-27T21:27:36",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית",
+        "מזרח תיכון"
+      ],
+      "url": "https://crit.blog/2024/03/26/%d7%9b%d7%93%d7%99-%d7%9c%d7%a0%d7%a6%d7%97-%d7%9c%d7%90-%d7%a6%d7%a8%d7%99%d7%9a-%d7%9c%d7%94%d7%92%d7%91%d7%99%d7%a8-%d7%95%d7%95%d7%9c%d7%99%d7%95%d7%9d-%d7%a6%d7%a8%d7%99%d7%9a-%d7%9c/",
+      "file": "posts/2024-03-26-כדי-לנצח-לא-צריך-להגביר-ווליום-צריך-ל.md",
+      "bytes": 11723
+    },
+    {
+      "kind": "posts",
+      "id": 270,
+      "title": "הזכות החוקתית של הזרוע התקשורתית של החמאס",
+      "date": "2024-04-08T14:22:24",
+      "modified": "2025-03-28T13:13:21",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית",
+        "משפט"
+      ],
+      "url": "https://crit.blog/2024/04/08/%d7%94%d7%96%d7%9b%d7%95%d7%aa-%d7%94%d7%97%d7%95%d7%a7%d7%aa%d7%99%d7%aa-%d7%a9%d7%9c-%d7%94%d7%96%d7%a8%d7%95%d7%a2-%d7%94%d7%aa%d7%a7%d7%a9%d7%95%d7%a8%d7%aa%d7%99%d7%aa-%d7%a9%d7%9c-%d7%94%d7%97/",
+      "file": "posts/2024-04-08-הזכות-החוקתית-של-הזרוע-התקשורתית-של-הח.md",
+      "bytes": 11135
+    },
+    {
+      "kind": "posts",
+      "id": 276,
+      "title": "מי מופתע מההתרחשויות האחרונות בקמפוסים בארה״ב?",
+      "date": "2024-04-24T18:33:28",
+      "modified": "2024-04-24T18:33:28",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית",
+        "משפט"
+      ],
+      "url": "https://crit.blog/2024/04/24/%d7%9e%d7%99-%d7%9e%d7%95%d7%a4%d7%aa%d7%a2-%d7%9e%d7%94%d7%94%d7%aa%d7%a8%d7%97%d7%a9%d7%95%d7%99%d7%95%d7%aa-%d7%94%d7%90%d7%97%d7%a8%d7%95%d7%a0%d7%95%d7%aa-%d7%91%d7%a7%d7%9e%d7%a4%d7%95%d7%a1/",
+      "file": "posts/2024-04-24-מי-מופתע-מההתרחשויות-האחרונות-בקמפוס.md",
+      "bytes": 2400
+    },
+    {
+      "kind": "posts",
+      "id": 313,
+      "title": "Averting Fiscal Vertigo: Lessons from Israel's Gaza War - Balancing Fighter Jets Costs through Alternatives",
+      "date": "2024-05-18T21:51:33",
+      "modified": "2026-09-19T09:52:52",
+      "status": "publish",
+      "categories": [
+        "כלכלה",
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2024/05/18/averting-fiscal-vertigo-lessons-from-israels-gaza-war-for-balancing-fighter-jet-costs-through-alternatives/",
+      "file": "posts/2024-05-18-averting-fiscal-vertigo-lessons-from-israels-gaza-war-for-balancing-fi.md",
+      "bytes": 1301
+    },
+    {
+      "kind": "posts",
+      "id": 334,
+      "title": "מדיניות חוץ ישנה בעולם חדש: הדיפלומטיה הישראלית צריכה לשנות כיוון",
+      "date": "2024-06-10T23:53:31",
+      "modified": "2024-06-10T23:53:31",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2024/06/10/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%97%d7%95%d7%a5-%d7%99%d7%a9%d7%a0%d7%94-%d7%91%d7%a2%d7%95%d7%9c%d7%9d-%d7%97%d7%93%d7%a9-%d7%94%d7%93%d7%99%d7%a4%d7%9c%d7%95%d7%9e%d7%98%d7%99%d7%94/",
+      "file": "posts/2024-06-10-מדיניות-חוץ-ישנה-בעולם-חדש-הדיפלומטיה.md",
+      "bytes": 14020
+    },
+    {
+      "kind": "posts",
+      "id": 340,
+      "title": "\"דמוקרטיה מתאבדת\": המלחמה בישראל כמקרה בוחן",
+      "date": "2024-07-10T12:36:42",
+      "modified": "2025-03-27T20:47:26",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית",
+        "מזרח תיכון"
+      ],
+      "url": "https://crit.blog/2024/07/10/%d7%93%d7%9e%d7%95%d7%a7%d7%a8%d7%98%d7%99%d7%94-%d7%9e%d7%aa%d7%90%d7%91%d7%93%d7%aa-%d7%94%d7%9e%d7%9c%d7%97%d7%9e%d7%94-%d7%91%d7%99%d7%a9%d7%a8%d7%90%d7%9c-%d7%9b%d7%9e%d7%a7%d7%a8%d7%94/",
+      "file": "posts/2024-07-10-דמוקרטיה-מתאבדת-המלחמה-בישראל-כמקרה.md",
+      "bytes": 11021
+    },
+    {
+      "kind": "posts",
+      "id": 347,
+      "title": "משואה לתקומה",
+      "date": "2024-10-07T12:58:09",
+      "modified": "2024-10-07T12:58:09",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית",
+        "מזרח תיכון"
+      ],
+      "url": "https://crit.blog/2024/10/07/%d7%9e%d7%a9%d7%95%d7%90%d7%94-%d7%9c%d7%aa%d7%a7%d7%95%d7%9e%d7%94/",
+      "file": "posts/2024-10-07-משואה-לתקומה.md",
+      "bytes": 8341
+    },
+    {
+      "kind": "posts",
+      "id": 357,
+      "title": "עומדים איתן. מנצחים.",
+      "date": "2024-11-27T19:11:00",
+      "modified": "2026-03-01T20:43:13",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית",
+        "מזרח תיכון"
+      ],
+      "url": "https://crit.blog/2024/11/27/%d7%a2%d7%95%d7%9e%d7%93%d7%99%d7%9d-%d7%90%d7%99%d7%aa%d7%9f-%d7%9e%d7%a0%d7%a6%d7%97%d7%99%d7%9d/",
+      "file": "posts/2024-11-27-עומדים-איתן-מנצחים.md",
+      "bytes": 5473
+    },
+    {
+      "kind": "posts",
+      "id": 367,
+      "title": "נדע לחזור להילחם – כמו שאף פעם לא ידענו",
+      "date": "2024-12-05T16:50:02",
+      "modified": "2026-03-01T20:44:11",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית",
+        "מזרח תיכון"
+      ],
+      "url": "https://crit.blog/2024/12/05/%d7%a0%d7%93%d7%a2-%d7%9c%d7%97%d7%96%d7%95%d7%a8-%d7%9c%d7%94%d7%99%d7%9c%d7%97%d7%9d-%d7%9b%d7%9e%d7%95-%d7%a9%d7%90%d7%a3-%d7%a4%d7%a2%d7%9d-%d7%9c%d7%90-%d7%99%d7%93%d7%a2%d7%a0%d7%95/",
+      "file": "posts/2024-12-05-נדע-לחזור-להילחם-כמו-שאף-פעם-לא-ידענו.md",
+      "bytes": 17407
+    },
+    {
+      "kind": "posts",
+      "id": 376,
+      "title": "הבחירה בין הקורבן המזוהה לקורבנות הבלתי מזוהים",
+      "date": "2025-01-29T15:48:50",
+      "modified": "2025-01-29T15:48:50",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2025/01/29/%d7%94%d7%91%d7%97%d7%99%d7%a8%d7%94-%d7%91%d7%99%d7%9f-%d7%94%d7%a7%d7%95%d7%a8%d7%91%d7%9f-%d7%94%d7%9e%d7%96%d7%95%d7%94%d7%94-%d7%9c%d7%a7%d7%95%d7%a8%d7%91%d7%a0%d7%95%d7%aa-%d7%94%d7%91%d7%9c/",
+      "file": "posts/2025-01-29-הבחירה-בין-הקורבן-המזוהה-לקורבנות-הבל.md",
+      "bytes": 8878
+    },
+    {
+      "kind": "posts",
+      "id": 398,
+      "title": "אסטרטגיית הלחץ של בנימין נתניהו – כרוניקה של מעגל קסמים",
+      "date": "2025-06-20T14:00:17",
+      "modified": "2026-09-06T12:01:33",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2025/06/20/%d7%90%d7%a1%d7%98%d7%a8%d7%98%d7%92%d7%99%d7%99%d7%aa-%d7%94%d7%9c%d7%97%d7%a5-%d7%a9%d7%9c-%d7%91%d7%a0%d7%99%d7%9e%d7%99%d7%9f-%d7%a0%d7%aa%d7%a0%d7%99%d7%94%d7%95-%d7%9b%d7%a8%d7%95/",
+      "file": "posts/2025-06-20-אסטרטגיית-הלחץ-של-בנימין-נתניהו-כרו.md",
+      "bytes": 19688
+    },
+    {
+      "kind": "posts",
+      "id": 405,
+      "title": "האמת מאחורי קמפיין ההרעבה השקרי בעזה",
+      "date": "2025-07-25T10:38:00",
+      "modified": "2025-07-29T10:29:40",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2025/07/25/%d7%94%d7%90%d7%9e%d7%aa-%d7%9e%d7%90%d7%97%d7%95%d7%a8%d7%99-%d7%a7%d7%9e%d7%a4%d7%99%d7%99%d7%9f-%d7%94%d7%94%d7%a8%d7%a2%d7%91%d7%94-%d7%94%d7%a9%d7%a7%d7%a8%d7%99/",
+      "file": "posts/2025-07-25-האמת-מאחורי-קמפיין-ההרעבה-השקרי.md",
+      "bytes": 8190
+    },
+    {
+      "kind": "posts",
+      "id": 413,
+      "title": "אסטרטגיית המשא ומתן של טראמפ",
+      "date": "2025-10-10T12:49:04",
+      "modified": "2026-03-01T20:53:13",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2025/10/10/%d7%90%d7%a1%d7%98%d7%a8%d7%98%d7%92%d7%99%d7%99%d7%aa-%d7%94%d7%9e%d7%a9%d7%90-%d7%95%d7%9e%d7%aa%d7%9f-%d7%a9%d7%9c-%d7%98%d7%a8%d7%90%d7%9e%d7%a4/",
+      "file": "posts/2025-10-10-אסטרטגיית-המשא-ומתן-של-טראמפ.md",
+      "bytes": 5678
+    },
+    {
+      "kind": "posts",
+      "id": 422,
+      "title": "מלחמת איראן על שם נתניהו",
+      "date": "2026-03-01T20:07:40",
+      "modified": "2026-09-19T12:39:51",
+      "status": "publish",
+      "categories": [
+        "מדיניות ציבורית"
+      ],
+      "url": "https://crit.blog/2026/03/01/%d7%94%d7%9e%d7%9c%d7%97%d7%9e%d7%94-%d7%91%d7%90%d7%99%d7%a8%d7%90%d7%9f-%d7%a2%d7%b4%d7%a9-%d7%a0%d7%aa%d7%a0%d7%99%d7%94%d7%95/",
+      "file": "posts/2026-03-01-המלחמה-באיראן-ע״ש-נתניהו.md",
+      "bytes": 13222
+    },
+    {
+      "kind": "posts",
+      "id": 447,
+      "title": "פרשת נז''א: לא כל דבר הוא אנטישמיות, אבל זה כן",
+      "date": "2026-09-14T12:27:24",
+      "modified": "2026-09-19T12:56:03",
+      "status": "publish",
+      "categories": [
+        "משפט"
+      ],
+      "url": "https://crit.blog/2026/09/14/%d7%a4%d7%a8%d7%a9%d7%aa-%d7%a0%d7%96%d7%90-%d7%9c%d7%90-%d7%9b%d7%9c-%d7%93%d7%91%d7%a8-%d7%94%d7%95%d7%90-%d7%90%d7%a0%d7%98%d7%99%d7%a9%d7%9e%d7%99%d7%95%d7%aa-%d7%90%d7%91%d7%9c-%d7%96%d7%94/",
+      "file": "posts/2026-09-14-פרשת-נזא-לא-כל-דבר-הוא-אנטישמיות-אבל-זה.md",
+      "bytes": 15804
+    }
+  ]
+}

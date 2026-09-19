@@ -1,0 +1,49 @@
+name: Weekly blog backup
+
+# Pulls the current state of crit.blog into this repository once a week and
+# commits whatever changed. Needs no secrets: it reads the blog's public API
+# and writes with the token GitHub hands the job automatically.
+
+on:
+  schedule:
+    # Sundays, 03:17 UTC. Off the hour on purpose — scheduled jobs on the hour
+    # queue behind everyone else's and get delayed.
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the archive
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --quiet markdownify
+
+      - name: Pull the blog
+        run: python scripts/wp_sync.py
+
+      - name: Commit anything that changed
+        run: |
+          git config user.name "blog-backup"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes since the last sync."
+            exit 0
+          fi
+          git commit -m "סנכרון אוטומטי מהבלוג — $(date -u '+%Y-%m-%d')"
+          git push
