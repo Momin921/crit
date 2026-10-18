@@ -13,6 +13,61 @@
       "file": "pages/about.md"
     },
     {
+      "kind": "pages",
+      "id": 538,
+      "title": "1030 · הפודקאסט",
+      "date": "2026-10-17T12:48:31+03:00",
+      "modified": "2026-10-17T12:55:40+03:00",
+      "status": "publish",
+      "categories": [],
+      "url": "http://crit.blog/podcast/",
+      "file": "pages/podcast.md"
+    },
+    {
+      "kind": "pages",
+      "id": 539,
+      "title": "פסיכולוגיה · 1030",
+      "date": "2026-10-17T12:48:43+03:00",
+      "modified": "2026-10-17T12:55:49+03:00",
+      "status": "publish",
+      "categories": [],
+      "url": "http://crit.blog/podcast/psychology/",
+      "file": "pages/psychology.md"
+    },
+    {
+      "kind": "pages",
+      "id": 540,
+      "title": "פילוסופיה · 1030",
+      "date": "2026-10-17T12:48:45+03:00",
+      "modified": "2026-10-17T12:55:58+03:00",
+      "status": "publish",
+      "categories": [],
+      "url": "http://crit.blog/podcast/philosophy/",
+      "file": "pages/philosophy.md"
+    },
+    {
+      "kind": "pages",
+      "id": 541,
+      "title": "מדע המדינה · 1030",
+      "date": "2026-10-17T12:48:47+03:00",
+      "modified": "2026-10-17T12:56:07+03:00",
+      "status": "publish",
+      "categories": [],
+      "url": "http://crit.blog/podcast/political-science/",
+      "file": "pages/political-science.md"
+    },
+    {
+      "kind": "pages",
+      "id": 542,
+      "title": "משפט · 1030",
+      "date": "2026-10-17T12:48:49+03:00",
+      "modified": "2026-10-17T12:56:16+03:00",
+      "status": "publish",
+      "categories": [],
+      "url": "http://crit.blog/podcast/law/",
+      "file": "pages/law.md"
+    },
+    {
       "kind": "posts",
       "id": 91,
       "title": "Smart Contracts – Transforming Markets For Lemons Into Markets For Lemonade",

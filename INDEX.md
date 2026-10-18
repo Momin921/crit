@@ -3,7 +3,7 @@
 Think, Critique, Repeat.  
 אתר: <http://crit.blog>
 
-**23 פוסטים · 1 עמודים**  
+**23 פוסטים · 6 עמודים**  
 נוצר אוטומטית על ידי `scripts/wp_sync.py` — אין צורך לערוך ידנית.
 
 ## פוסטים
@@ -39,3 +39,8 @@ Think, Critique, Repeat.
 | כותרת |
 | --- |
 | [ברוכים הבאים לקריט](pages/about.md) |
+| [1030 · הפודקאסט](pages/podcast.md) |
+| [פסיכולוגיה · 1030](pages/psychology.md) |
+| [פילוסופיה · 1030](pages/philosophy.md) |
+| [מדע המדינה · 1030](pages/political-science.md) |
+| [משפט · 1030](pages/law.md) |
