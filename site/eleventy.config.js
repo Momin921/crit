@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 // Eleventy config for crit.blog
 const HE_MONTHS = ["בינואר","בפברואר","במרץ","באפריל","במאי","ביוני","ביולי","באוגוסט","בספטמבר","באוקטובר","בנובמבר","בדצמבר"];
@@ -79,6 +80,8 @@ export default function (eleventyConfig) {
     const norm = (t) => stripTags(t).replace(/[^\p{L}\p{N}]+/gu, "");
     return !norm(html).slice(0, 400).includes(norm(excerpt).replace(/…$/, "").slice(0, 60));
   });
+  const siteData = JSON.parse(readFileSync(new URL("./src/_data/site.json", import.meta.url), "utf8"));
+  eleventyConfig.addFilter("catColor", (name) => (siteData.colors || {})[name] || "navy");
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
 
   return {
