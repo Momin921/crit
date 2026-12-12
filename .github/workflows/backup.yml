@@ -4,11 +4,9 @@ name: Weekly blog backup
 # commits whatever changed. Needs no secrets: it reads the blog's public API
 # and writes with the token GitHub hands the job automatically.
 
+# The blog moved off WordPress.com to this repository (Dec 2026), so the
+# weekly schedule is off. It can still be run by hand.
 on:
-  schedule:
-    # Sundays, 03:17 UTC. Off the hour on purpose — scheduled jobs on the hour
-    # queue behind everyone else's and get delayed.
-    - cron: "17 3 * * 0"
   workflow_dispatch:
 
 permissions:
