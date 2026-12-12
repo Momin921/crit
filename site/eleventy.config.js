@@ -33,15 +33,14 @@ export default function (eleventyConfig) {
   });
 
   // --- Filters -----------------------------------------------------------
-  eleventyConfig.addFilter("heDate", (d) => {
-    const date = new Date(d);
-    return `${date.getDate()} ${HE_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
-  });
+  // Dates are shown in English ("Sep 14, 2026")
+  eleventyConfig.addFilter("heDate", (d) =>
+    new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Jerusalem" }));
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("year", (d) => new Date(d).getFullYear());
   eleventyConfig.addFilter("readingTime", (html) => {
     const words = stripTags(html).split(" ").filter(Boolean).length;
-    return Math.max(1, Math.round(words / 200));
+    return Math.max(1, Math.round(words / 133)); // ~50% slower than the usual 200 wpm
   });
   eleventyConfig.addFilter("plain", (html) => stripTags(html));
   eleventyConfig.addFilter("excerptOf", (post) => {
@@ -82,6 +81,12 @@ export default function (eleventyConfig) {
   });
   const siteData = JSON.parse(readFileSync(new URL("./src/_data/site.json", import.meta.url), "utf8"));
   eleventyConfig.addFilter("catColor", (name) => (siteData.colors || {})[name] || "var(--accent)");
+  // Stable, CSS-safe name so a post's image can morph between list and post page
+  eleventyConfig.addFilter("vt", (url) => {
+    let h = 0;
+    for (const ch of String(url)) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+    return "p" + h.toString(36);
+  });
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
 
   return {

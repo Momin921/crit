@@ -32,11 +32,11 @@ eleventyComputed:
 
   <ol class="episodes">
     {%- for e in view.episodes %}
-    <li class="episode">
+    <li class="episode reveal">
       <div class="episode__text">
         <p class="kicker">{{ e.seriesName }} · {{ e.topic }}</p>
         <h2 class="episode__title">{{ e.title }}</h2>
-        <p class="meta">{{ e.date | heDate }} · {{ e.minutes }} דק׳</p>
+        <p class="meta">{{ e.date | heDate }} · {{ e.minutes }} min</p>
         <p class="episode__desc">{{ e.description }}</p>
       </div>
       <div class="episode__player">

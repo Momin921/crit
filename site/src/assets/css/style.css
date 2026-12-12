@@ -57,7 +57,7 @@
 
 /* ---- Base ---- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 400 17px/1.6 var(--sans);
@@ -146,7 +146,7 @@ button { font: inherit; color: inherit; }
 .more-link a { color: var(--accent); }
 
 /* ---- Sidebar ---- */
-.sidebar { position: sticky; top: 24px; display: grid; gap: 20px; }
+.sidebar { position: sticky; top: 78px; display: grid; gap: 20px; }
 .sidebar h2 { font-size: 22px; margin-bottom: 8px; }
 .about-box { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 26px; }
 .about-box img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; margin-bottom: 14px; }
@@ -184,7 +184,7 @@ button { font: inherit; color: inherit; }
   display: grid; grid-template-columns: 1fr minmax(0, var(--w-text)) 1fr; gap: 48px;
 }
 .article-body { grid-column: 2; }
-.toc { grid-column: 1; grid-row: 1; justify-self: end; width: 220px; position: sticky; top: 32px; align-self: start; font-size: 14px; }
+.toc { grid-column: 1; grid-row: 1; justify-self: end; width: 220px; position: sticky; top: 84px; align-self: start; font-size: 14px; }
 .toc__title { font-weight: 700; color: var(--muted); letter-spacing: .04em; font-size: 12.5px; margin-bottom: 10px; }
 .toc__list { list-style: none; margin: 0; padding: 0; border-inline-start: 1px solid var(--rule); }
 .toc__list a { display: block; padding: 6px 14px; color: var(--muted); line-height: 1.45; border-inline-start: 2px solid transparent; margin-inline-start: -1px; }
@@ -294,9 +294,9 @@ button { font: inherit; color: inherit; }
 /* ---- Footer ---- */
 .footer { margin-top: 96px; border-top: 1px solid var(--rule); background: var(--surface); }
 .footer__inner { max-width: var(--w-page); margin: 0 auto; padding: 40px 20px; display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; align-items: center; }
-.footer__brand p { color: var(--muted); font-size: 14.5px; max-width: 46ch; }
-.footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 500; font-size: 15px; }
-.footer__copy { grid-column: 1 / -1; font-size: 13px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--rule); }
+.footer__brand p { color: var(--muted); font: 400 14px/1.55 var(--display); max-width: 46ch; margin-top: 6px; }
+.footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; font: 500 14.5px var(--display); }
+.footer__copy { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--rule); }
 
 /* ---- Search ---- */
 .search { width: min(640px, calc(100% - 32px)); max-height: 80vh; margin: 10vh auto auto; padding: 0; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px -20px rgb(0 0 0 / .35); }
@@ -437,3 +437,33 @@ button { font: inherit; color: inherit; }
 
 /* Normalise WordPress font-size helpers so paragraphs stay consistent */
 .prose .has-small-font-size, .prose .has-medium-font-size, .prose .has-large-font-size { font-size: inherit; }
+
+/* =========================================================
+   Effects
+   ========================================================= */
+
+/* 1. Smooth page transitions (browsers that support it; others just navigate) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+
+/* 2. Content fades in as you scroll to it */
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* 3. Compact header: the logo scrolls away, the menu bar stays */
+.masthead { position: sticky; top: calc(var(--brand-h, 132px) * -1); z-index: 30; transition: box-shadow .3s; }
+.is-scrolled .masthead { box-shadow: 0 1px 0 var(--rule), 0 10px 30px -18px rgb(0 0 0 / .25); }
+.masthead { background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
+.nav { position: relative; }
+.nav__logo { font-size: 26px; position: absolute; right: 20px; top: 50%; translate: 0 -50%; opacity: 0; pointer-events: none; transition: opacity .3s, translate .3s; }
+.nav__logo::after { color: var(--brand); }
+.is-scrolled .nav__logo { opacity: 1; pointer-events: auto; }
+.is-scrolled .nav__list { padding-right: 76px; }
+@media (max-width: 640px) { .nav__logo { right: 12px; font-size: 22px; } .is-scrolled .nav__list { padding-right: 64px; } }
+.nav__list { transition: padding .3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  @view-transition { navigation: none; }
+}

@@ -27,6 +27,7 @@
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t;
       else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark"; } catch (e) {}
+    document.documentElement.classList.add("js");
   </script>
 </head>
 <body class="{{ bodyClass or '' }}">
@@ -39,6 +40,7 @@
       <p class="tagline" lang="en" dir="ltr">{{ site.tagline }}</p>
     </div>
     <nav class="nav" aria-label="ניווט ראשי">
+      <a href="/" class="nav__logo wordmark" aria-hidden="true" tabindex="-1">Crit</a>
       <ul class="nav__list">
         <li><a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>ראשי</a></li>
         {%- for item in site.nav %}
@@ -63,20 +65,20 @@
     {{ content | safe }}
   </main>
 
-  <footer class="footer">
+  <footer class="footer" dir="ltr" lang="en">
     <div class="footer__inner">
       <div class="footer__brand">
         <a href="/" class="wordmark wordmark--small">Crit</a>
-        <p>{{ site.description }}</p>
+        <p>{{ site.descriptionEn }}</p>
       </div>
       <ul class="footer__links">
-        <li><a href="/archive/">כל הפוסטים</a></li>
-        <li><a href="/about/">אודות</a></li>
-        <li><a href="{{ site.podcast.url }}">הפודקאסט</a></li>
-        <li><a href="mailto:{{ site.author.email }}">יצירת קשר</a></li>
+        <li><a href="/archive/">All posts</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="{{ site.podcast.url }}">Podcast</a></li>
+        <li><a href="mailto:{{ site.author.email }}">Contact</a></li>
         <li><a href="/feed.xml">RSS</a></li>
       </ul>
-      <p class="footer__copy">© {{ build.year }} {{ site.author.name }}</p>
+      <p class="footer__copy"><span>© {{ build.year }} {{ site.author.name }}</span><span>Think, Critique, Repeat.</span></p>
     </div>
   </footer>
 

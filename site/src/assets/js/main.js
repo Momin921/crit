@@ -11,6 +11,26 @@
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
+  // Compact header: let the brand block scroll away and keep the menu bar
+  const brand = $(".masthead__brand");
+  const setBrandH = () => brand && root.style.setProperty("--brand-h", brand.offsetHeight + "px");
+  setBrandH();
+  addEventListener("resize", setBrandH);
+  const onScroll = () => document.body.classList.toggle("is-scrolled", scrollY > (brand ? brand.offsetHeight - 4 : 80));
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Fade content in as it reaches the viewport
+  const reveals = $$(".reveal");
+  if ("IntersectionObserver" in window && reveals.length) {
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); ro.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach((el) => ro.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-in"));
+  }
+
   // Reading progress
   const bar = $(".progress span");
   const body = $(".article-body");

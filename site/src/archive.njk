@@ -10,7 +10,7 @@ permalink: /archive/
   </header>
   {%- for g in collections.posts | byYear %}
   <h2 class="archive__year">{{ g.year }}</h2>
-  <ol class="archive">
+  <ol class="archive reveal">
     {%- for p in g.posts %}
     <li><a href="{{ p.url }}"><span {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p.data.title | safe }}</span><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time></a></li>
     {%- endfor %}
