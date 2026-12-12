@@ -1,14 +1,12 @@
-{%- set cc = p.data.categories[0] if p.data.categories else "" %}
-<article class="card reveal" data-cat="{{ (p.data.categories or []) | join('|') }}" style="--c: var(--{{ cc | catColor }})">
+<article class="card">
   <a class="card__link" href="{{ p.url }}">
     <div class="card__media">
-      {%- if p.data.featured_image %}<img src="{{ p.data.featured_image }}" alt="" loading="lazy" decoding="async">{% else %}<span class="card__placeholder" aria-hidden="true" dir="ltr">Crit</span>{% endif %}
+      {%- if p.data.featured_image %}<img src="{{ p.data.featured_image }}" alt="" loading="lazy" decoding="async">{% else %}<span class="card__placeholder" aria-hidden="true">Crit</span>{% endif %}
     </div>
     <div class="card__body">
-      {%- if cc %}<span class="badge"><i></i>{{ cc }}</span>{% endif %}
+      {%- if p.data.categories and p.data.categories.length %}<p class="kicker" style="--dot: {{ p.data.categories[0] | catColor }}">{{ p.data.categories[0] }}</p>{% endif %}
       <h3 class="card__title" {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p.data.title | safe }}</h3>
-      <p class="card__excerpt">{{ p | excerptOf }}</p>
-      <p class="card__meta mono"><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time><span>{{ p.content | readingTime }} דק׳</span></p>
+      <p class="card__meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time> · {{ p.content | readingTime }} דק׳</p>
     </div>
   </a>
 </article>

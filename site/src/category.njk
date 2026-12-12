@@ -8,14 +8,13 @@ permalink: "/category/{{ cat.name | catSlug }}/"
 eleventyComputed:
   title: "{{ cat.name }}"
 ---
-<section class="hero-band wrap" style="--c: var(--{{ cat.name | catColor }})">
-  {% set sculptureClass = "sculpture--sm" %}{% include "sculpture.njk" %}
-  <p class="eyebrow mono">נושא</p>
-  <h1 class="hero-band__title">{{ cat.name }}</h1>
-  <p class="hero-band__meta mono">{{ cat.posts.length }} מאמרים · {{ cat.posts[cat.posts.length - 1].date | year }}–{{ cat.posts[0].date | year }}</p>
-</section>
-<section class="wrap">
-  <div class="grid">
+<div class="listing">
+  <header class="listing__head">
+    <p class="kicker" style="--dot: {{ cat.name | catColor }}">נושא</p>
+    <h1>{{ cat.name }}</h1>
+    <p class="meta">{{ cat.posts.length }} פוסטים</p>
+  </header>
+  <div class="cards cards--grid">
     {%- for p in cat.posts %}{% include "card.njk" %}{% endfor %}
   </div>
-</section>
+</div>

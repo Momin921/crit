@@ -3,26 +3,17 @@ layout: base.njk
 title: כל הפוסטים
 permalink: /archive/
 ---
-<section class="hero-band wrap">
-  {% set sculptureClass = "sculpture--sm" %}{% include "sculpture.njk" %}
-  <p class="eyebrow mono">ארכיון</p>
-  <h1 class="hero-band__title">כל הפוסטים</h1>
-  <p class="hero-band__meta mono">{{ collections.posts.length }} מאמרים מאז {{ collections.posts[collections.posts.length - 1].date | year }}</p>
-</section>
-<section class="wrap timeline">
+<div class="listing listing--narrow">
+  <header class="listing__head">
+    <h1>כל הפוסטים</h1>
+    <p class="meta">{{ collections.posts.length }} פוסטים מאז 2023</p>
+  </header>
   {%- for g in collections.posts | byYear %}
-  <div class="timeline__year">
-    <h2 class="mono">{{ g.year }}</h2>
-    <ol>
-      {%- for p in g.posts %}
-      {%- set cc = p.data.categories[0] if p.data.categories else "" %}
-      <li style="--c: var(--{{ cc | catColor }})"><a href="{{ p.url }}">
-        <span class="timeline__title" {% if p.data.title | isLatin %}dir="ltr"{% endif %}>{{ p.data.title | safe }}</span>
-        <span class="badge"><i></i>{{ cc }}</span>
-        <time class="mono" datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time>
-      </a></li>
-      {%- endfor %}
-    </ol>
-  </div>
+  <h2 class="archive__year">{{ g.year }}</h2>
+  <ol class="archive">
+    {%- for p in g.posts %}
+    <li><a href="{{ p.url }}"><span {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p.data.title | safe }}</span><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time></a></li>
+    {%- endfor %}
+  </ol>
   {%- endfor %}
-</section>
+</div>

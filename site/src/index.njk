@@ -4,79 +4,71 @@ bodyClass: is-home
 ---
 {%- set posts = collections.posts %}
 {%- set lead = posts[0] %}
-<section class="hero wrap">
-  <div class="hero__text">
-    <h1 class="hero__title" dir="ltr" lang="en"><span>Think.</span><span>Critique.</span><span>Repeat<b class="dot">.</b></span></h1>
-    <p class="hero__sub">{{ site.description }}</p>
-    <a class="btn" href="{{ posts[0].url }}">לפוסט האחרון <span aria-hidden="true">←</span></a>
+<div class="home">
+  <div class="home__main">
+    {%- if lead %}
+    <article class="lead">
+      <a class="lead__media" href="{{ lead.url }}" tabindex="-1" aria-hidden="true">
+        {%- if lead.data.featured_image %}<img src="{{ lead.data.featured_image }}" alt="" decoding="async">{% endif %}
+      </a>
+      <div class="lead__body">
+        {%- if lead.data.categories %}<p class="kicker" style="--dot: {{ lead.data.categories[0] | catColor }}"><a href="{{ lead.data.categories[0] | catUrl }}">{{ lead.data.categories[0] }}</a></p>{% endif %}
+        <h2 class="lead__title"><a href="{{ lead.url }}">{{ lead.data.title | safe }}</a></h2>
+        <p class="lead__excerpt">{{ lead | excerptOf }}</p>
+        <p class="meta"><time datetime="{{ lead.date | isoDate }}">{{ lead.date | heDate }}</time> · {{ lead.content | readingTime }} דק׳ קריאה</p>
+      </div>
+    </article>
+    {%- endif %}
+
+    <h2 class="section-title">פוסטים אחרונים</h2>
+    <ol class="list">
+      {%- for p in posts | limit(13) %}{% if not loop.first %}
+      <li class="row">
+        <a class="row__link" href="{{ p.url }}">
+          <div class="row__text">
+            {%- if p.data.categories %}<p class="kicker" style="--dot: {{ p.data.categories[0] | catColor }}">{{ p.data.categories[0] }}</p>{% endif %}
+            <h3 class="row__title" {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p.data.title | safe }}</h3>
+            <p class="row__excerpt">{{ p | excerptOf }}</p>
+            <p class="meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time> · {{ p.content | readingTime }} דק׳</p>
+          </div>
+          {%- if p.data.featured_image %}<div class="row__media"><img src="{{ p.data.featured_image }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
+        </a>
+      </li>
+      {%- endif %}{% endfor %}
+    </ol>
+    {%- if posts.length > 13 %}<p class="more-link"><a href="/archive/">לכל {{ posts.length }} הפוסטים ←</a></p>{% endif %}
   </div>
-  {% include "sculpture.njk" %}
-</section>
 
-<section class="bento wrap">
-  {%- if lead %}
-  {%- set c0 = lead.data.categories[0] if lead.data.categories else "" %}
-  <a class="tile tile--feature reveal" href="{{ lead.url }}" style="--c: var(--{{ c0 | catColor }})">
-    {%- if lead.data.featured_image %}<img src="{{ lead.data.featured_image }}" alt="" decoding="async" fetchpriority="high">{% endif %}
-    <div class="tile__shade"></div>
-    <div class="tile__content">
-      <span class="badge"><i></i>{{ c0 }}</span>
-      <h2 class="tile__title">{{ lead.data.title | safe }}</h2>
-      <p class="tile__excerpt">{{ lead | excerptOf }}</p>
-      <p class="tile__meta mono"><time datetime="{{ lead.date | isoDate }}">{{ lead.date | heDate }}</time> · {{ lead.content | readingTime }} דק׳ קריאה</p>
-    </div>
-    <span class="tile__go" aria-hidden="true">←</span>
-  </a>
-  {%- endif %}
-
-  {%- for p in posts | limit(3) %}{% if not loop.first %}
-  {%- set c = p.data.categories[0] if p.data.categories else "" %}
-  <a class="tile tile--side reveal" href="{{ p.url }}" style="--c: var(--{{ c | catColor }})">
-    <div class="tile__thumb">{% if p.data.featured_image %}<img src="{{ p.data.featured_image }}" alt="" loading="lazy" decoding="async">{% endif %}</div>
-    <div>
-      <span class="badge"><i></i>{{ c }}</span>
-      <h2 class="tile__title">{{ p.data.title | safe }}</h2>
-      <p class="tile__meta mono">{{ p.date | heDate }} · {{ p.content | readingTime }} דק׳</p>
-    </div>
-  </a>
-  {%- endif %}{% endfor %}
-
-  <div class="tile tile--about reveal">
-    <img src="{{ site.author.avatar }}" alt="{{ site.author.name }}" width="64" height="64">
-    <div>
+  <aside class="sidebar">
+    <section class="about-box">
+      <img src="{{ site.author.avatar }}" alt="{{ site.author.name }}" width="96" height="96">
       <h2>ברוכים הבאים לקריט</h2>
-      <p>{{ site.author.bio | truncate(150) }}</p>
-      <a href="/about/" class="link-arrow">עוד עליי <span>←</span></a>
-    </div>
-  </div>
+      <p>{{ site.author.bio }}</p>
+      <a class="about-box__more" href="/about/">עוד עליי ←</a>
+      <a class="about-box__mail" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    </section>
 
-  <a class="tile tile--pod reveal" href="{{ site.podcast.url }}">
-    <div class="pod-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="tile__eyebrow">פודקאסט חדש</p>
-    <h2><b dir="ltr">10<em>30</em></b></h2>
-    <p>ספרים, הוגים ורעיונות ששינו את העולם. 10 עד 30 דקות לפרק.</p>
-    <span class="link-arrow">להאזנה <span>←</span></span>
-  </a>
+    <section class="podcast-box">
+      <p class="podcast-box__logo"><b>10<i>30</i></b></p>
+      <div>
+        <h2>הפודקאסט</h2>
+        <p>ספרים, הוגים ורעיונות ששינו את העולם, בין 10 ל-30 דקות.</p>
+        <a href="{{ site.podcast.url }}">לכל הפרקים ←</a>
+      </div>
+    </section>
 
-  <div class="tile tile--stats reveal">
-    <div><b class="mono" data-count="{{ posts.length }}">{{ posts.length }}</b><span>מאמרים</span></div>
-    <div><b class="mono" data-count="{{ collections.categories.length }}">{{ collections.categories.length }}</b><span>נושאים</span></div>
-    <div><b class="mono" data-count="{{ podcast.episodes.length }}">{{ podcast.episodes.length }}</b><span>פרקים</span></div>
-    <div><b class="mono">{{ posts[posts.length - 1].date | year }}</b><span>מאז</span></div>
-  </div>
-</section>
+    <section class="topics">
+      <h2>נושאים</h2>
+      <ul>
+        {%- for c in collections.categories %}
+        <li><a href="{{ c.name | catUrl }}" style="--dot: {{ c.name | catColor }}">{{ c.name }} <span>{{ c.posts.length }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
 
-<section class="wrap feed" data-filter-scope>
-  <header class="feed__head">
-    <h2 class="h-section">כל הכתיבה</h2>
-    <div class="chips" role="toolbar" aria-label="סינון לפי נושא">
-      <button class="chip is-on" data-filter="*">הכול <span class="mono">{{ posts.length }}</span></button>
-      {%- for c in collections.categories %}
-      <button class="chip" data-filter="{{ c.name }}" style="--c: var(--{{ c.name | catColor }})"><i></i>{{ c.name }} <span class="mono">{{ c.posts.length }}</span></button>
-      {%- endfor %}
-    </div>
-  </header>
-  <div class="grid">
-    {%- for p in posts %}{% if loop.index > 3 %}{% include "card.njk" %}{% endif %}{% endfor %}
-  </div>
-</section>
+    <a class="rss-box" href="/feed.xml">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-2-7v3a8 8 0 0 1 8 8h3A11 11 0 0 0 3 10Zm0-6v3a14 14 0 0 1 14 14h3A17 17 0 0 0 3 4Z"/></svg>
+      לעקוב ב-RSS
+    </a>
+  </aside>
+</div>
