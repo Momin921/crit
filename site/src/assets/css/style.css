@@ -11,6 +11,7 @@
 @font-face { font-family: "Frank Ruhl Libre"; font-weight: 900; font-display: swap; src: url(../fonts/frank-ruhl-libre-latin-900-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2074, U+20AC, U+2122; }
 @font-face { font-family: "Heebo"; font-weight: 100 900; font-display: swap; src: url(../fonts/heebo-hebrew-wght-normal.woff2) format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 @font-face { font-family: "Heebo"; font-weight: 100 900; font-display: swap; src: url(../fonts/heebo-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "DM Serif Display"; font-weight: 400; font-display: swap; src: url(../fonts/dm-serif-display-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Inter Tight"; font-weight: 100 900; font-display: swap; src: url(../fonts/inter-tight-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 
 /* ---- Tokens ---- */
@@ -109,7 +110,7 @@ button { font: inherit; color: inherit; }
 .nav__list a:hover { color: var(--ink); }
 .nav__list a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
 .nav__podcast { display: flex !important; align-items: center; gap: 6px; }
-.nav__podcast b { direction: ltr; font: 700 12.5px/1 var(--sans); color: var(--ink); border: 1.5px solid currentColor; padding: 3px 5px; border-radius: 5px; }
+.nav__podcast b { direction: ltr; font: 400 18px/1 "DM Serif Display", serif; color: var(--ink); letter-spacing: -.01em; }
 .nav__podcast i { font-style: normal; color: var(--accent); }
 .nav__tools { display: flex; gap: 4px; flex-shrink: 0; }
 .icon-btn {
@@ -377,7 +378,7 @@ button { font: inherit; color: inherit; }
 .pod__eyebrow { font: 600 13px/1 var(--sans); color: var(--accent); letter-spacing: .04em; margin-bottom: 8px; display: flex; align-items: center; gap: 7px; }
 .pod__eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .pod__title { font: 700 40px/1.1 var(--display); color: var(--ink); }
-.pod__title span { font-family: var(--sans); font-weight: 700; letter-spacing: -.02em; }
+.pod__title span { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 1.25em; letter-spacing: -.01em; }
 .pod__title i { font-style: normal; color: var(--accent); }
 .pod__intro { color: var(--ink-2); font-size: 16px; line-height: 1.7; margin-top: 12px; max-width: 58ch; }
 .pod__spotify { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--surface); font-weight: 600; font-size: 14.5px; }
