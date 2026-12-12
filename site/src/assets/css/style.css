@@ -523,11 +523,11 @@ button { font: inherit; color: inherit; }
 /* <picture> wrappers from the image pipeline should not change layout */
 picture { display: contents; }
 
-/* Profile photo: light site-blue background with a ring in the site blue */
-.about__photo { box-shadow: 0 0 0 4px var(--accent); }
-.about-box img { box-shadow: 0 0 0 3px var(--accent); }
-.author-card img { box-shadow: 0 0 0 3px var(--accent); }
-.byline__avatar { box-shadow: 0 0 0 2px var(--accent); }
+/* Profile photo: very thin gray ring */
+.about__photo, .about-box img, .byline__avatar { box-shadow: 0 0 0 1px var(--rule); }
+
+
+
 
 /* Spotify: full brand green */
 .pod__spotify { background: #1DB954 !important; color: #000 !important; border-radius: 6px; }
