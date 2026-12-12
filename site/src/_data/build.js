@@ -1,1 +1,2 @@
-export default { year: new Date().getFullYear(), time: new Date().toISOString() };
+const now = new Date();
+export default { year: now.getFullYear(), time: now.toISOString(), v: now.getTime().toString(36) };

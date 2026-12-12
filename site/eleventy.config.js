@@ -81,7 +81,7 @@ export default function (eleventyConfig) {
     return !norm(html).slice(0, 400).includes(norm(excerpt).replace(/…$/, "").slice(0, 60));
   });
   const siteData = JSON.parse(readFileSync(new URL("./src/_data/site.json", import.meta.url), "utf8"));
-  eleventyConfig.addFilter("catColor", (name) => (siteData.colors || {})[name] || "#0e6b70");
+  eleventyConfig.addFilter("catColor", (name) => (siteData.colors || {})[name] || "var(--accent)");
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
 
   return {

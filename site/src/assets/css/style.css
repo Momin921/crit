@@ -22,9 +22,9 @@
   --ink-2: #3c3c43;
   --muted: #6e6c68;
   --rule: #e4e1da;
-  --accent: #0e6b70;
-  --accent-ink: #0a5357;
-  --accent-soft: #e3f0ef;
+  --accent: #2456e6;
+  --accent-ink: #1b43b8;
+  --accent-soft: #e6ecfd;
   --pod: #f08a24;
   --mark: #fff3c4;
 
@@ -46,9 +46,9 @@
   --ink-2: #c9c7c1;
   --muted: #9a978f;
   --rule: #2d2e33;
-  --accent: #5cc3c6;
-  --accent-ink: #84d6d8;
-  --accent-soft: #17302f;
+  --accent: #6b8cff;
+  --accent-ink: #93abff;
+  --accent-soft: #18213d;
   --mark: #4a3f12;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px -12px rgb(0 0 0 / .6);
   color-scheme: dark;
@@ -399,14 +399,15 @@ button { font: inherit; color: inherit; }
 /* =========================================================
    Subtle refinements
    ========================================================= */
-:root { --brand-red: #e2301f; }
+:root { --brand: #2456e6; }
+[data-theme="dark"] { --brand: #6b8cff; }
 
 /* Logo: the script wordmark sits over a small red circle */
 .wordmark { position: relative; isolation: isolate; }
 .wordmark::before {
   content: ""; position: absolute; z-index: -1; border-radius: 50%;
   width: .4em; height: .4em; top: -.02em; right: -.22em;
-  background: var(--brand-red);
+  background: var(--brand);
   transition: transform .6s cubic-bezier(.2, .7, .2, 1);
 }
 .wordmark:hover::before { transform: translate(-.06em, .04em) scale(1.04); }
@@ -423,17 +424,17 @@ button { font: inherit; color: inherit; }
 .topics a > span { margin-inline-start: auto; }
 
 /* Section titles: a quiet red dot instead of a long rule */
-.section-title::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-red); }
+.section-title::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
 
 /* Brand red in the small places */
-.progress span { background: var(--brand-red); }
-::selection { background: var(--brand-red); color: #fff; }
+.progress span { background: var(--brand); }
+::selection { background: var(--brand); color: #fff; }
 
 /* Calmer, more precise motion on images and cards */
 .row__media img, .card__media img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
 .row__link:hover .row__media img, .card__link:hover .card__media img { transform: scale(1.035); }
 .card__placeholder { font-size: 0; position: relative; }
-.card__placeholder::after { content: ""; position: absolute; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--brand-red); opacity: .85; }
+.card__placeholder::after { content: ""; position: absolute; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--brand); opacity: .85; }
 @media (max-width: 640px) {
   /* hint that the menu scrolls sideways */
   .nav__list { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); padding-inline-end: 24px; }
