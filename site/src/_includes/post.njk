@@ -14,7 +14,7 @@ bodyClass: is-post
     <h1 class="article__title">{{ title | safe }}</h1>
     {%- if excerpt | needsDek(content) %}<p class="article__dek">{{ excerpt | plain | replace(" […]", "…") | truncate(260) }}</p>{% endif %}
     <div class="byline" dir="rtl">
-      <img class="byline__avatar" src="{{ site.author.avatar }}" alt="" width="40" height="40" loading="lazy">
+      <img eleventy:ignore class="byline__avatar" src="{{ site.author.avatar }}" alt="" width="40" height="40" loading="lazy">
       <div>
         <span class="byline__name">{{ site.author.name }}</span>
         <span class="byline__meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | heDate }}</time> · {{ mins }} min read</span>
@@ -59,7 +59,7 @@ bodyClass: is-post
     </div>
 
     <div class="author-card">
-      <img src="{{ site.author.avatar }}" alt="" width="72" height="72" loading="lazy">
+      <img eleventy:ignore src="{{ site.author.avatar }}" alt="" width="72" height="72" loading="lazy">
       <div>
         <p class="author-card__name">{{ site.author.name }}</p>
         <p class="author-card__bio">{{ site.author.bio }}</p>

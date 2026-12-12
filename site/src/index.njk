@@ -41,7 +41,7 @@ bodyClass: is-home
 
   <aside class="sidebar">
     <section class="about-box">
-      <img src="{{ site.author.avatar }}" alt="{{ site.author.name }}" width="96" height="96">
+      <img eleventy:ignore src="{{ site.author.avatar }}" alt="{{ site.author.name }}" width="96" height="96">
       <h2>ברוכים הבאים לקריט</h2>
       <p>{{ site.author.bio }}</p>
       <a class="about-box__more" href="/about/">עוד עליי</a>
