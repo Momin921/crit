@@ -36,7 +36,7 @@ bodyClass: is-home
       </li>
       {%- endif %}{% endfor %}
     </ol>
-    {%- if posts.length > 13 %}<p class="more-link"><a href="/archive/">לכל {{ posts.length }} הפוסטים ←</a></p>{% endif %}
+    {%- if posts.length > 13 %}<p class="more-link"><a href="/archive/">לכל {{ posts.length }} הפוסטים</a></p>{% endif %}
   </div>
 
   <aside class="sidebar">
@@ -44,7 +44,7 @@ bodyClass: is-home
       <img src="{{ site.author.avatar }}" alt="{{ site.author.name }}" width="96" height="96">
       <h2>ברוכים הבאים לקריט</h2>
       <p>{{ site.author.bio }}</p>
-      <a class="about-box__more" href="/about/">עוד עליי ←</a>
+      <a class="about-box__more" href="/about/">עוד עליי</a>
       <a class="about-box__mail" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
     </section>
 
@@ -53,7 +53,7 @@ bodyClass: is-home
       <div>
         <h2>הפודקאסט</h2>
         <p>הרעיונות ששינו את האנושות, בפרקים של עשר עד שלושים דקות.</p>
-        <a href="{{ site.podcast.url }}">לכל הפרקים ←</a>
+        <a href="{{ site.podcast.url }}">לכל הפרקים</a>
       </div>
     </section>
 

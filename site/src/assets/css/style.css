@@ -375,16 +375,17 @@ button { font: inherit; color: inherit; }
 .pod__hero { display: flex; gap: 32px; align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 32px; }
 .pod__cover { width: 168px; height: 168px; border-radius: 12px; object-fit: cover; flex-shrink: 0; box-shadow: var(--shadow); background: var(--sunken); }
 .pod__eyebrow { font: 600 13px/1 var(--sans); color: var(--accent); letter-spacing: .04em; margin-bottom: 8px; display: flex; align-items: center; gap: 7px; }
-.pod__eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.pod__eyebrow::before { content: ""; width: 3px; height: 13px; border-radius: 1px; background: var(--accent); }
 .pod__title { font: 700 40px/1.1 var(--display); color: var(--ink); }
 .pod__title span { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 1.25em; letter-spacing: -.01em; }
 .pod__title i { font-style: normal; color: var(--accent); }
 .pod__intro { color: var(--ink-2); font-size: 16px; line-height: 1.7; margin-top: 12px; max-width: 58ch; }
-.pod__spotify { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--surface); font-weight: 600; font-size: 14.5px; }
+.pod__spotify { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 16px; border-radius: 6px; background: var(--ink); color: var(--surface); font-weight: 600; font-size: 14.5px; }
 .pod__spotify:hover { color: var(--surface); opacity: .88; }
-.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 8px; }
-.pills a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rule); font-weight: 500; font-size: 15px; background: var(--surface); }
-.pills a[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pills { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 30px 0 6px; border-bottom: 1px solid var(--rule); }
+.pills a { padding: 10px 0; margin-bottom: -1px; font-weight: 500; font-size: 15.5px; color: var(--ink-2); border-bottom: 2px solid transparent; }
+.pills a:hover { color: var(--ink); }
+.pills a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
 .episodes { list-style: none; margin: 0; padding: 0; }
 .episode { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; padding: 30px 0; border-bottom: 1px solid var(--rule); align-items: start; }
 .episode .kicker { color: var(--ink-2); }
@@ -414,16 +415,16 @@ button { font: inherit; color: inherit; }
 
 /* Category colour as a small dot before the label */
 .kicker { display: flex; align-items: center; gap: 7px; }
-.kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--accent)); flex-shrink: 0; }
+.kicker::before { content: ""; width: 3px; height: 13px; border-radius: 1px; background: var(--dot, var(--accent)); flex-shrink: 0; }
 .article__head .kicker { justify-content: center; }
 .kicker, .kicker a { color: var(--ink-2); }
 .kicker a:hover { color: var(--ink); }
 .topics a { align-items: center; }
-.topics a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); margin-inline-end: 10px; }
+.topics a::before { content: ""; width: 3px; height: 13px; border-radius: 1px; background: var(--dot); margin-inline-end: 10px; align-self: center; }
 .topics a > span { margin-inline-start: auto; }
 
 /* Section titles: a quiet red dot instead of a long rule */
-.section-title::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+.section-title::before { content: ""; width: 3px; height: 13px; border-radius: 1px; background: var(--brand); }
 
 /* Brand red in the small places */
 .progress span { background: var(--brand); }
@@ -505,3 +506,7 @@ button { font: inherit; color: inherit; }
   .about { grid-template-columns: 1fr; gap: 24px; }
   .about__photo { width: 120px; height: 120px; }
 }
+
+/* Text links ("עוד עליי", "לכל הפרקים"...): ink with a blue underline */
+.text-link, .about-box__more, .podcast-box a, .more-link a, .author-card a { color: var(--ink) !important; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; transition: text-decoration-color .2s, color .2s; }
+.text-link:hover, .about-box__more:hover, .podcast-box a:hover, .more-link a:hover, .author-card a:hover { color: var(--accent-ink) !important; }
