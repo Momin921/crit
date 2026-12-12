@@ -528,3 +528,22 @@ picture { display: contents; }
 .about-box img { box-shadow: 0 0 0 3px var(--accent); }
 .author-card img { box-shadow: 0 0 0 3px var(--accent); }
 .byline__avatar { box-shadow: 0 0 0 2px var(--accent); }
+
+/* Spotify: full brand green */
+.pod__spotify { background: #1DB954 !important; color: #000 !important; border-radius: 6px; }
+.pod__spotify:hover { background: #1ed760 !important; color: #000 !important; opacity: 1; }
+
+/* Share: platform-coloured logos on light grey */
+.share__btn { background: var(--sunken); border-color: var(--rule); }
+.share__btn--wa { color: #25D366; }
+.share__btn--fb { color: #1877F2; }
+.share__btn--x { color: #000; }
+[data-theme="dark"] .share__btn--x { color: #fff; }
+.share__btn:hover { border-color: var(--rule); background: color-mix(in srgb, var(--ink) 8%, var(--sunken)); }
+.share__btn--wa:hover { color: #25D366; } .share__btn--fb:hover { color: #1877F2; } .share__btn--x:hover { color: #000; }
+[data-theme="dark"] .share__btn--x:hover { color: #fff; }
+
+/* LinkedIn logo next to the name in the footer */
+.footer__me { display: inline-flex; align-items: center; gap: 10px; }
+.footer__li { display: inline-flex; color: #0A66C2; transition: opacity .2s; }
+.footer__li:hover { opacity: .8; }
