@@ -15,8 +15,7 @@ bodyClass: is-home
         {%- if lead.data.categories %}<p class="kicker" style="--dot: {{ lead.data.categories[0] | catColor }}"><a href="{{ lead.data.categories[0] | catUrl }}">{{ lead.data.categories[0] }}</a></p>{% endif %}
         <h2 class="lead__title"><a href="{{ lead.url }}">{{ lead.data.title | safe }}</a></h2>
         <p class="lead__excerpt">{{ lead | excerptOf }}</p>
-        <p class="meta"><time datetime="{{ lead.date | isoDate }}">{{ lead.date | heDate }}</time> · {{ lead.content | readingTime }} min read</p>
-        {%- set pubData = (lead.data.published_in or false) %}{% include "pub.njk" %}
+        <p class="meta meta--row"><span><time datetime="{{ lead.date | isoDate }}">{{ lead.date | heDate }}</time> · {{ lead.content | readingTime }} min read</span>{% set pubData = (lead.data.published_in or false) %}{% include "pub.njk" %}</p>
       </div>
     </article>
     {%- endif %}
@@ -25,16 +24,15 @@ bodyClass: is-home
     <ol class="list">
       {%- for p in posts | limit(13) %}{% if not loop.first %}
       <li class="row reveal">
-        <a class="row__link" href="{{ p.url }}">
+        <div class="row__link">
           <div class="row__text">
             {%- if p.data.categories %}<p class="kicker" style="--dot: {{ p.data.categories[0] | catColor }}">{{ p.data.categories[0] }}</p>{% endif %}
-            <h3 class="row__title" {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p.data.title | safe }}</h3>
+            <h3 class="row__title" {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}><a class="stretch" href="{{ p.url }}">{{ p.data.title | safe }}</a></h3>
             <p class="row__excerpt">{{ p | excerptOf }}</p>
-            <p class="meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time> · {{ p.content | readingTime }} min</p>
+            <p class="meta meta--row"><span><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time> · {{ p.content | readingTime }} min</span>{% set pubData = (p.data.published_in or false) %}{% include "pub.njk" %}</p>
           </div>
           {%- if p.data.featured_image %}<div class="row__media" style="view-transition-name: {{ p.url | vt }}"><img src="{{ p.data.featured_image }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
-        </a>
-        {%- set pubData = (p.data.published_in or false) %}{% include "pub.njk" %}
+        </div>
       </li>
       {%- endif %}{% endfor %}
     </ol>

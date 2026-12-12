@@ -1,13 +1,12 @@
 <article class="card reveal">
-  <a class="card__link" href="{{ p.url }}">
+  <div class="card__link">
     <div class="card__media" {% if p.data.featured_image %}style="view-transition-name: {{ p.url | vt }}"{% endif %}>
       {%- if p.data.featured_image %}<img src="{{ p.data.featured_image }}" alt="" loading="lazy" decoding="async">{% else %}<span class="card__placeholder" aria-hidden="true">Crit</span>{% endif %}
     </div>
     <div class="card__body">
       {%- if p.data.categories and p.data.categories.length %}<p class="kicker" style="--dot: {{ p.data.categories[0] | catColor }}">{{ p.data.categories[0] }}</p>{% endif %}
-      <h3 class="card__title" {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p.data.title | safe }}</h3>
-      <p class="card__meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time> · {{ p.content | readingTime }} min</p>
+      <h3 class="card__title" {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}><a class="stretch" href="{{ p.url }}">{{ p.data.title | safe }}</a></h3>
+      <p class="card__meta meta--row"><span><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time> · {{ p.content | readingTime }} min</span>{% set pubData = (p.data.published_in or false) %}{% include "pub.njk" %}</p>
     </div>
-  </a>
-  {%- set pubData = (p.data.published_in or false) %}{% include "pub.njk" %}
+  </div>
 </article>

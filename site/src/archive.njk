@@ -12,7 +12,7 @@ permalink: /archive/
   <h2 class="archive__year">{{ g.year }}</h2>
   <ol class="archive reveal">
     {%- for p in g.posts %}
-    <li><a href="{{ p.url }}"><span {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p.data.title | safe }}</span><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time></a>{% set pubData = (p.data.published_in or false) %}{% include "pub.njk" %}</li>
+    <li><a class="stretch" href="{{ p.url }}" {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p.data.title | safe }}</a>{% set pubData = (p.data.published_in or false) %}{% include "pub.njk" %}<time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time></li>
     {%- endfor %}
   </ol>
   {%- endfor %}
