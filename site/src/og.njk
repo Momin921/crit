@@ -1,0 +1,10 @@
+---
+# One 1200x630 share card per post. scripts/og.mjs turns each page into /og/<name>.png after the build.
+pagination:
+  data: collections.posts
+  size: 1
+  alias: p
+permalink: "/og/{{ p.url | vt }}.html"
+eleventyExcludeFromCollections: true
+---
+{% include "og-card.njk" %}

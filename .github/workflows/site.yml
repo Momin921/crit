@@ -73,6 +73,8 @@ jobs:
         run: |
           npm ci
           npx eleventy
+          npx playwright install --with-deps chromium
+          node scripts/og.mjs   # share images, one per post
         env:
           # While the site lives at momin921.github.io/crit/ it needs this prefix.
           # Once crit.blog points here, change it to "/".
