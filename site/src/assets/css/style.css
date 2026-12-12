@@ -472,3 +472,18 @@ button { font: inherit; color: inherit; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   @view-transition { navigation: none; }
 }
+
+/* "Published in ..." — links to the original publication */
+.pub { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1 var(--sans); color: var(--ink-2); padding: 6px 11px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); white-space: nowrap; transition: border-color .2s, color .2s; }
+.pub span { font-size: 12px; color: var(--accent); transition: transform .2s; }
+.pub:hover { color: var(--ink); border-color: var(--accent); }
+.pub:hover span { transform: translate(-2px, -2px); }
+.lead__body .pub { margin-top: 12px; }
+.row > .pub { margin: -12px 0 22px; }
+.card { position: relative; }
+.card > .pub { margin-top: 10px; }
+.article__pub { margin-top: 18px; }
+.archive li { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--rule); }
+.archive li > a { flex: 1; border-bottom: 0; }
+.archive li > .pub { flex-shrink: 0; }
+@media (max-width: 640px) { .archive li { flex-wrap: wrap; gap: 0 12px; } .archive li > .pub { margin: -6px 0 12px; } }

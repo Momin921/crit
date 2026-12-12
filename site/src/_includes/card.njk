@@ -9,4 +9,5 @@
       <p class="card__meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time> · {{ p.content | readingTime }} min</p>
     </div>
   </a>
+  {%- set pubData = (p.data.published_in or false) %}{% include "pub.njk" %}
 </article>

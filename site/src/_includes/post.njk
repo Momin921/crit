@@ -20,6 +20,7 @@ bodyClass: is-post
         <span class="byline__meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | heDate }}</time> · {{ mins }} min read</span>
       </div>
     </div>
+    {%- set pubData = (published_in or false) %}{% if pubData %}<p class="article__pub">{% include "pub.njk" %}</p>{% endif %}
   </header>
 
   {%- if featured_image %}

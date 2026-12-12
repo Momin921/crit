@@ -16,6 +16,7 @@ bodyClass: is-home
         <h2 class="lead__title"><a href="{{ lead.url }}">{{ lead.data.title | safe }}</a></h2>
         <p class="lead__excerpt">{{ lead | excerptOf }}</p>
         <p class="meta"><time datetime="{{ lead.date | isoDate }}">{{ lead.date | heDate }}</time> · {{ lead.content | readingTime }} min read</p>
+        {%- set pubData = (lead.data.published_in or false) %}{% include "pub.njk" %}
       </div>
     </article>
     {%- endif %}
@@ -33,6 +34,7 @@ bodyClass: is-home
           </div>
           {%- if p.data.featured_image %}<div class="row__media" style="view-transition-name: {{ p.url | vt }}"><img src="{{ p.data.featured_image }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
         </a>
+        {%- set pubData = (p.data.published_in or false) %}{% include "pub.njk" %}
       </li>
       {%- endif %}{% endfor %}
     </ol>
