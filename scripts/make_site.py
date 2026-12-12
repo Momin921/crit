@@ -220,6 +220,8 @@ def build_about():
 def main():
     n = build_posts()
     build_about()
+    # the podcast page is built from site/src/_data/podcast.json; keep its cover local too
+    local_media("https://crit.blog/wp-content/uploads/2026/10/1030-podcast-cover.jpg")
     with open(os.path.join(SITE, "media-manifest.json"), "w", encoding="utf-8") as fh:
         json.dump(dict(sorted(manifest.items())), fh, ensure_ascii=False, indent=1)
     print(f"{n} posts, {len(manifest)} media files in the manifest")

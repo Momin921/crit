@@ -226,7 +226,7 @@ button { font: inherit; color: inherit; }
 .prose .wp-block-embed__wrapper { position: relative; }
 .prose sup a { text-decoration: none; font-family: var(--sans); font-size: .75em; }
 /* first paragraph lead-in */
-.article-body > p:first-of-type, .article-body > ul:first-child + p { font-size: 1.08em; }
+
 /* a "published in" list at the top, common in this blog */
 .article-body > ul.wp-block-list:first-child { list-style: none; padding: 0; font: 500 15px/1.4 var(--sans); }
 .article-body > ul.wp-block-list:first-child li { display: inline-block; background: var(--accent-soft); border-radius: 999px; padding: 5px 14px; }
@@ -439,3 +439,6 @@ button { font: inherit; color: inherit; }
   /* hint that the menu scrolls sideways */
   .nav__list { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); padding-inline-end: 24px; }
 }
+
+/* Normalise WordPress font-size helpers so paragraphs stay consistent */
+.prose .has-small-font-size, .prose .has-medium-font-size, .prose .has-large-font-size { font-size: inherit; }
