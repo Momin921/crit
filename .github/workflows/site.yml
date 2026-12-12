@@ -85,9 +85,8 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/og.mjs   # share images, one per post
         env:
-          # While the site lives at momin921.github.io/crit/ it needs this prefix.
-          # Once crit.blog points here, change it to "/".
-          PATH_PREFIX: "/crit/"
+          # The site is served from the root of crit.blog.
+          PATH_PREFIX: "/"
 
       - uses: actions/upload-pages-artifact@v3
         with:
