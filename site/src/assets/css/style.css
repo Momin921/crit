@@ -87,7 +87,7 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
-h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 800; line-height: 1.08; text-wrap: balance; letter-spacing: -.025em; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 600; line-height: 1.08; text-wrap: balance; letter-spacing: -.025em; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: var(--red); color: #fff; }
@@ -188,7 +188,7 @@ a.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 .tile--pod::after { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; left: -70px; bottom: -110px; background: radial-gradient(circle at 35% 30%, #ff8a5c, var(--pod) 45%, #b8380f 100%); box-shadow: inset -20px -30px 50px rgb(0 0 0 / .25); z-index: 0; }
 .tile--pod > * { position: relative; z-index: 1; }
 .tile--pod .tile__eyebrow { font: 500 12px var(--mono); letter-spacing: .1em; color: rgb(255 255 255 / .7); }
-.tile--pod h2 { font-size: 64px; line-height: 1; margin: 8px 0 12px; }
+.tile--pod h2 { font-size: 56px; line-height: 1; margin: 8px 0 12px; }
 .tile--pod h2 b { color: #fff; }
 .tile--pod em { color: #ffd2b3; }
 .tile--pod p { color: rgb(255 255 255 / .85); max-width: 32ch; margin-bottom: 16px; font-size: 15.5px; }
@@ -205,9 +205,8 @@ a.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
   var(--surface); }
 .tile--stats div { text-align: center; padding: 18px 6px; }
 .tile--stats div + div { border-inline-start: 1px solid var(--line); }
-.tile--stats b { display: block; font-size: clamp(34px, 4vw, 54px); font-weight: 500; line-height: 1; letter-spacing: -.04em;
+.tile--stats b { display: block; font-size: clamp(32px, 3.6vw, 48px); font-weight: 400; line-height: 1; letter-spacing: -.04em;
   color: var(--ink); }
-.tile--stats b::after { content: "."; color: var(--red); }
 .tile--stats span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 8px; }
 
 /* ---- Home: feed ---- */
@@ -279,7 +278,7 @@ a.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 .prose { font: 400 19px/1.9 var(--sans); color: var(--ink); }
 .prose > * + * { margin-top: 1.15em; }
 .prose > p + p { margin-top: 1em; }
-.prose h2 { font-size: 30px; font-weight: 700; margin-top: 2em; margin-bottom: -.15em; scroll-margin-top: 100px; }
+.prose h2 { font-size: 28px; font-weight: 600; margin-top: 2em; margin-bottom: -.15em; scroll-margin-top: 100px; }
 .prose h2::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 4px; background: var(--c); margin-bottom: 16px; }
 .prose h3 { font-size: 23px; margin-top: 1.6em; margin-bottom: -.25em; }
 .prose h2 strong, .prose h3 strong { font-weight: inherit; }
@@ -360,7 +359,7 @@ a.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 .pod-hero__art img { width: 220px; height: 220px; border-radius: 20px; object-fit: cover; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7); transform: rotate(-3deg); }
 .pod-eq--lg { position: absolute; top: auto; bottom: -14px; left: -14px; height: 58px; padding: 10px 12px; border-radius: 14px; background: rgb(0 0 0 / .45); backdrop-filter: blur(10px); }
 .pod-hero__text .eyebrow { color: rgb(255 255 255 / .7); }
-.pod-hero h1 { font-size: 72px; line-height: 1; margin: 8px 0 14px; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.pod-hero h1 { font-size: 64px; line-height: 1; margin: 8px 0 14px; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
 .pod-hero h1 em { color: #ffd2b3; }
 .pod-hero h1 span { font-size: 36px; font-weight: 600; color: rgb(255 255 255 / .85); }
 .pod-hero__text p { color: rgb(255 255 255 / .82); font-size: 16.5px; line-height: 1.7; max-width: 58ch; }
@@ -487,36 +486,36 @@ a.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
    Hero — huge grotesk type + soft 3D sculpture
    ========================================================= */
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 24px; padding-top: 48px; min-height: min(78vh, 720px); }
+.hero__text { justify-self: end; width: fit-content; max-width: 100%; }
 .hero__text .eyebrow { margin-bottom: 22px; }
-.hero__title { font: 900 clamp(64px, 10.5vw, 168px)/.86 var(--display); letter-spacing: -.055em; }
+.hero__title { font: 500 clamp(60px, 9vw, 140px)/.92 var(--display); letter-spacing: -.055em; text-align: left; }
 .hero__title span { display: block; }
 .hero__title .dot { color: var(--red); }
-.hero__sub { font-size: 19px; line-height: 1.6; color: var(--ink-2); max-width: 36ch; margin: 28px 0 26px; font-weight: 300; }
+.hero__sub { font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 34ch; margin: 28px 0 26px; font-weight: 300; }
 .hero .btn { background: var(--ink); }
 
-.sculpture { position: relative; aspect-ratio: 1; width: 100%; max-width: 620px; justify-self: center; }
+.sculpture { position: relative; aspect-ratio: 1; width: 100%; max-width: 440px; justify-self: center; }
 .sculpture > span { position: absolute; display: block; border-radius: 50%; }
 /* big flat red disc, like a poster sun */
 .sc-disc { width: 58%; aspect-ratio: 1; top: 2%; left: 4%; background: var(--red); }
 /* a thick half-ring (the "bowl") */
-.sc-arc { width: 78%; aspect-ratio: 1; left: 11%; top: 22%;
+.sc-arc { width: 80%; aspect-ratio: 1; left: 4%; top: 14%;
   background: conic-gradient(from 90deg, #b9857a 0%, #f0c8b9 22%, #e3b3a3 30%, #b07a6e 50%, transparent 50% 100%);
   -webkit-mask: radial-gradient(circle, transparent 54%, #000 54.5% 70%, transparent 70.5%);
           mask: radial-gradient(circle, transparent 54%, #000 54.5% 70%, transparent 70.5%);
-  filter: drop-shadow(0 30px 30px rgb(60 30 20 / .25));
   transform: rotate(-8deg); }
 /* green sphere resting in the bowl */
-.sc-orb { width: 30%; aspect-ratio: 1; left: 33%; top: 50%;
+.sc-orb { width: 30%; aspect-ratio: 1; left: 29%; top: 48%;
   background: radial-gradient(circle at 34% 28%, #9fbf86 0%, var(--sage) 38%, #2f4426 100%);
   box-shadow: inset -14px -22px 40px rgb(0 0 0 / .25), 0 26px 30px -14px rgb(30 40 20 / .45); }
 /* navy torus balanced on the rim */
-.sc-ring { width: 26%; aspect-ratio: 1; right: 3%; top: 16%;
+.sc-ring { width: 24%; aspect-ratio: 1; right: 6%; top: 24%;
   background: radial-gradient(circle at 36% 30%, #8798cc 0%, var(--navy) 40%, #1b2647 100%);
   -webkit-mask: radial-gradient(circle, transparent 27%, #000 28%);
           mask: radial-gradient(circle, transparent 27%, #000 28%);
   filter: drop-shadow(0 18px 18px rgb(20 25 50 / .35)); transform: rotate(14deg) scaleX(.86); }
 /* small terracotta ball on top */
-.sc-dot { width: 9%; aspect-ratio: 1; right: 12%; top: 5%;
+.sc-dot { width: 9%; aspect-ratio: 1; right: 13.5%; top: 14%;
   background: radial-gradient(circle at 35% 30%, #ef8f6e 0%, var(--terra) 45%, #7d2c16 100%);
   box-shadow: inset -4px -6px 12px rgb(0 0 0 / .25), 0 10px 14px -6px rgb(80 30 10 / .5); }
 [data-theme="dark"] .sc-disc { background: #d22b1b; }
@@ -530,9 +529,8 @@ a.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 @keyframes float-ring { to { translate: -4px -14px; rotate: 6deg; } }
 
 /* category colour → sculpture tint, used on topic heroes */
-.hero-band .sculpture { position: absolute; width: 300px; top: 10px; left: 0; opacity: .95; }
+.hero-band .sculpture { position: absolute; width: 220px; top: 20px; left: 24px; }
 .hero-band { text-align: right; }
-.hero-band .sc-disc { background: var(--c); }
 
 /* cards without an image get a mini sculpture */
 .card__placeholder { position: relative; font-size: 0; }
@@ -543,21 +541,17 @@ a.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 
 /* feature tile and cards: squarer, editorial */
 .tile, .card { border-radius: var(--r); }
-.tile--feature .tile__title { font-weight: 900; letter-spacing: -.035em; }
-.card__title { font-weight: 800; letter-spacing: -.02em; }
+.tile--feature .tile__title { font-weight: 600; letter-spacing: -.03em; }
+.card__title { font-weight: 600; letter-spacing: -.015em; }
 .badge { background: var(--surface); border-color: var(--line); }
 .badge i { box-shadow: none; }
 .topbar__inner { border-radius: 14px; }
 .menu a, .chip, .tool { border-radius: 10px; }
 .menu a[aria-current="page"] { background: var(--ink); }
-.post__title { font-weight: 900; letter-spacing: -.04em; line-height: 1; max-width: 16ch; }
-.post__title::after { content: "."; color: var(--red); }
-.post__title[dir="ltr"]::after { content: ""; }
-.hero-band__title { font-weight: 900; letter-spacing: -.05em; line-height: .95; }
-.hero-band__title::after { content: "."; color: var(--c); }
-.h-section { font-size: 34px; letter-spacing: -.035em; }
-.h-section::after { content: "."; color: var(--red); }
-.prose h2::before { width: 12px; height: 12px; border-radius: 50%; }
+.post__title { font-weight: 600; letter-spacing: -.035em; line-height: 1.05; max-width: 18ch; }
+.hero-band__title { font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.h-section { font-size: 30px; font-weight: 600; letter-spacing: -.03em; }
+.prose h2::before { width: 8px; height: 8px; border-radius: 50%; margin-bottom: 14px; }
 .prose blockquote { background: var(--surface); border-color: var(--line); border-inline-start: 4px solid var(--c); border-radius: 4px var(--r) var(--r) 4px; }
 
 @media (max-width: 1020px) {

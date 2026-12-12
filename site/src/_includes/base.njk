@@ -40,13 +40,13 @@
     <div class="topbar__inner">
       <a href="/" class="brand" aria-label="Crit, לדף הבית">
         <span class="brand__mark" dir="ltr">Crit</span>
-        <span class="brand__tag" dir="ltr">Think, Critique, Repeat.</span>
+        
       </a>
       <nav class="menu" aria-label="ניווט ראשי">
         <ul>
           {%- for item in site.nav %}
           {%- set href = item.category | catUrl %}
-          <li><a href="{{ href }}" style="--c: var(--{{ item.category | catColor }})" {% if page.url == href %}aria-current="page"{% endif %}><i></i>{{ item.label }}</a></li>
+          <li><a href="{{ href }}" {% if page.url == href %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
           {%- endfor %}
           <li><a class="menu__pod" href="{{ site.podcast.url }}" {% if page.url == site.podcast.url %}aria-current="page"{% endif %}><b dir="ltr">10<em>30</em></b>פודקאסט</a></li>
         </ul>
