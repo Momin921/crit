@@ -33,14 +33,15 @@ eleventyComputed:
   <ol class="episodes">
     {%- for e in view.episodes %}
     <li class="episode reveal">
+      {%- if e.cover %}<img class="episode__cover" src="{{ e.cover }}" alt="" width="180" height="180" loading="lazy">{% endif %}
       <div class="episode__text">
         <p class="kicker">{{ e.seriesName }} · {{ e.topic }}</p>
         <h2 class="episode__title">{{ e.title }}</h2>
         <p class="meta">{{ e.date | heDate }} · {{ e.minutes }} min</p>
         <p class="episode__desc">{{ e.description }}</p>
-      </div>
-      <div class="episode__player">
-        <iframe src="https://open.spotify.com/embed/episode/{{ e.spotify }}?theme=0" title="{{ e.title }}" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <div class="episode__player">
+          <iframe src="https://open.spotify.com/embed/episode/{{ e.spotify }}?theme=0" title="{{ e.title }}" height="80" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </div>
       </div>
     </li>
     {%- endfor %}
