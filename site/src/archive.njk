@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: כל הפוסטים
+permalink: /archive/
+---
+<div class="listing listing--narrow">
+  <header class="listing__head">
+    <h1>כל הפוסטים</h1>
+    <p class="meta">{{ collections.posts.length }} פוסטים מאז 2023</p>
+  </header>
+  {%- for g in collections.posts | byYear %}
+  <h2 class="archive__year">{{ g.year }}</h2>
+  <ol class="archive">
+    {%- for p in g.posts %}
+    <li><a href="{{ p.url }}"><span {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p.data.title | safe }}</span><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time></a></li>
+    {%- endfor %}
+  </ol>
+  {%- endfor %}
+</div>

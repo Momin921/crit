@@ -1,0 +1,20 @@
+---
+layout: base.njk
+pagination:
+  data: collections.categories
+  size: 1
+  alias: cat
+permalink: "/category/{{ cat.name | catSlug }}/"
+eleventyComputed:
+  title: "{{ cat.name }}"
+---
+<div class="listing">
+  <header class="listing__head">
+    <p class="kicker">נושא</p>
+    <h1>{{ cat.name }}</h1>
+    <p class="meta">{{ cat.posts.length }} פוסטים</p>
+  </header>
+  <div class="cards cards--grid">
+    {%- for p in cat.posts %}{% include "card.njk" %}{% endfor %}
+  </div>
+</div>

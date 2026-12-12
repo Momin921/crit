@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light" data-base="{{ '/' | url }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = (title + " · " + site.title) if title and page.url != "/" else (site.title + " · " + site.tagline) %}
+  {%- set pageDesc = (excerpt | plain) if excerpt else site.description %}
+  {%- set canonical = page.url | absUrl(site.url) %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDesc | truncate(180) }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ pageDesc | truncate(180) }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:type" content="{{ 'article' if layout == 'post.njk' else 'website' }}">
+  {%- if featured_image %}
+  <meta property="og:image" content="{{ featured_image | absUrl(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/frank-ruhl-libre-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/heebo-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t;
+      else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+</head>
+<body class="{{ bodyClass or '' }}">
+  <a class="skip" href="#main">דילוג לתוכן</a>
+  {%- if layout == "post.njk" %}<div class="progress" aria-hidden="true"><span></span></div>{% endif %}
+
+  <header class="masthead">
+    <div class="masthead__brand">
+      <a href="/" class="wordmark" aria-label="Crit, לדף הבית">Crit</a>
+      <p class="tagline" lang="en" dir="ltr">{{ site.tagline }}</p>
+    </div>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <ul class="nav__list">
+        <li><a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>ראשי</a></li>
+        {%- for item in site.nav %}
+        {%- set href = item.category | catUrl %}
+        <li><a href="{{ href }}" {% if page.url == href %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+        <li><a class="nav__podcast" href="{{ site.podcast.url }}" {% if page.url == site.podcast.url %}aria-current="page"{% endif %}><b>10<i>30</i></b> הפודקאסט</a></li>
+      </ul>
+      <div class="nav__tools">
+        <button class="icon-btn" data-search-open aria-label="חיפוש">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" data-theme-toggle aria-label="מצב כהה או בהיר">
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="/" class="wordmark wordmark--small">Crit</a>
+        <p>{{ site.description }}</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="/archive/">כל הפוסטים</a></li>
+        <li><a href="/about/">אודות</a></li>
+        <li><a href="{{ site.podcast.url }}">הפודקאסט</a></li>
+        <li><a href="mailto:{{ site.author.email }}">יצירת קשר</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+      </ul>
+      <p class="footer__copy">© {{ build.year }} {{ site.author.name }}</p>
+    </div>
+  </footer>
+
+  <dialog class="search" data-search>
+    <form method="dialog" class="search__box" role="search">
+      <input type="search" placeholder="חיפוש בפוסטים…" aria-label="חיפוש בפוסטים" data-search-input autocomplete="off">
+      <button class="icon-btn" value="close" aria-label="סגירה">✕</button>
+    </form>
+    <ol class="search__results" data-search-results></ol>
+  </dialog>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

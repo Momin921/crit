@@ -1,0 +1,93 @@
+name: Build and publish the site
+
+# Builds the blog in site/ with Eleventy and publishes it to GitHub Pages.
+# Runs on every push that touches site/, and can be run by hand from the
+# Actions tab. Before building, it downloads any image or PDF from the old
+# WordPress site that the posts still point to and saves it in the repo, so
+# the site stops depending on WordPress over time.
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Save missing media from WordPress
+        working-directory: site
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request, urllib.parse
+          manifest = json.load(open("media-manifest.json", encoding="utf-8"))
+          got = 0
+          for local, src in manifest.items():
+              path = os.path.join("src", local.lstrip("/"))
+              if os.path.exists(path):
+                  continue
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              url = src
+              if src.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                  url = src + "?w=1800"   # WordPress resizes on the fly
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "crit-site-build"})
+                  with urllib.request.urlopen(req, timeout=60) as r, open(path, "wb") as fh:
+                      fh.write(r.read())
+                  got += 1
+                  print("saved", local)
+              except Exception as e:
+                  print("could not fetch", local, e)
+          print(got, "new files")
+          EOF
+
+      - name: Commit new media
+        run: |
+          git add site/src/media || true
+          if git diff --staged --quiet; then exit 0; fi
+          git config user.name "site-build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "שמירת תמונות וקבצים מוורדפרס"
+          git push
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build
+        working-directory: site
+        run: |
+          npm ci
+          npx eleventy
+        env:
+          # While the site lives at momin921.github.io/crit/ it needs this prefix.
+          # Once crit.blog points here, change it to "/".
+          PATH_PREFIX: "/crit/"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

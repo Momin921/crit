@@ -1,0 +1,74 @@
+---
+layout: base.njk
+bodyClass: is-home
+---
+{%- set posts = collections.posts %}
+{%- set lead = posts[0] %}
+<div class="home">
+  <div class="home__main">
+    {%- if lead %}
+    <article class="lead">
+      <a class="lead__media" href="{{ lead.url }}" tabindex="-1" aria-hidden="true">
+        {%- if lead.data.featured_image %}<img src="{{ lead.data.featured_image }}" alt="" decoding="async">{% endif %}
+      </a>
+      <div class="lead__body">
+        {%- if lead.data.categories %}<p class="kicker"><a href="{{ lead.data.categories[0] | catUrl }}">{{ lead.data.categories[0] }}</a></p>{% endif %}
+        <h2 class="lead__title"><a href="{{ lead.url }}">{{ lead.data.title | safe }}</a></h2>
+        <p class="lead__excerpt">{{ lead | excerptOf }}</p>
+        <p class="meta"><time datetime="{{ lead.date | isoDate }}">{{ lead.date | heDate }}</time> · {{ lead.content | readingTime }} דק׳ קריאה</p>
+      </div>
+    </article>
+    {%- endif %}
+
+    <h2 class="section-title">פוסטים אחרונים</h2>
+    <ol class="list">
+      {%- for p in posts | limit(13) %}{% if not loop.first %}
+      <li class="row">
+        <a class="row__link" href="{{ p.url }}">
+          <div class="row__text">
+            {%- if p.data.categories %}<p class="kicker">{{ p.data.categories[0] }}</p>{% endif %}
+            <h3 class="row__title" {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p.data.title | safe }}</h3>
+            <p class="row__excerpt">{{ p | excerptOf }}</p>
+            <p class="meta"><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time> · {{ p.content | readingTime }} דק׳</p>
+          </div>
+          {%- if p.data.featured_image %}<div class="row__media"><img src="{{ p.data.featured_image }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
+        </a>
+      </li>
+      {%- endif %}{% endfor %}
+    </ol>
+    {%- if posts.length > 13 %}<p class="more-link"><a href="/archive/">לכל {{ posts.length }} הפוסטים ←</a></p>{% endif %}
+  </div>
+
+  <aside class="sidebar">
+    <section class="about-box">
+      <img src="{{ site.author.avatar }}" alt="{{ site.author.name }}" width="96" height="96">
+      <h2>ברוכים הבאים לקריט</h2>
+      <p>{{ site.author.bio }}</p>
+      <a class="about-box__more" href="/about/">עוד עליי ←</a>
+      <a class="about-box__mail" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    </section>
+
+    <section class="podcast-box">
+      <p class="podcast-box__logo"><b>10<i>30</i></b></p>
+      <div>
+        <h2>הפודקאסט</h2>
+        <p>ספרים, הוגים ורעיונות ששינו את העולם, בין 10 ל-30 דקות.</p>
+        <a href="{{ site.podcast.url }}">לכל הפרקים ←</a>
+      </div>
+    </section>
+
+    <section class="topics">
+      <h2>נושאים</h2>
+      <ul>
+        {%- for c in collections.categories %}
+        <li><a href="{{ c.name | catUrl }}">{{ c.name }} <span>{{ c.posts.length }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <a class="rss-box" href="/feed.xml">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-2-7v3a8 8 0 0 1 8 8h3A11 11 0 0 0 3 10Zm0-6v3a14 14 0 0 1 14 14h3A17 17 0 0 0 3 4Z"/></svg>
+      לעקוב ב-RSS
+    </a>
+  </aside>
+</div>
