@@ -11,7 +11,7 @@ eleventyComputed:
 ---
 <div class="pod">
   <header class="pod__hero">
-    <img class="pod__cover" src="{{ podcast.cover }}" alt="עטיפת הפודקאסט 1030" width="180" height="180">
+    <img eleventy:ignore class="pod__cover" src="{{ podcast.cover }}" alt="עטיפת הפודקאסט 1030" width="180" height="180">
     <div>
       <p class="pod__eyebrow">פודקאסט</p>
       <h1 class="pod__title"><span dir="ltr">10<i>30</i></span> {% if view.series %}· {{ view.series.name }}{% endif %}</h1>
@@ -33,7 +33,7 @@ eleventyComputed:
   <ol class="episodes">
     {%- for e in view.episodes %}
     <li class="episode reveal">
-      {%- if e.cover %}<img class="episode__cover" src="{{ e.cover }}" alt="" width="180" height="180" loading="lazy">{% endif %}
+      {%- if e.cover %}<img eleventy:ignore class="episode__cover" src="{{ e.cover }}" alt="" width="180" height="180" loading="lazy">{% endif %}
       <div class="episode__text">
         <p class="kicker">{{ e.seriesName }} · {{ e.topic }}</p>
         <h2 class="episode__title">{{ e.title }}</h2>

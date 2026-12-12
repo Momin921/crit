@@ -516,8 +516,8 @@ button { font: inherit; color: inherit; }
 .contact p { font: 400 16px/1.6 var(--sans); color: var(--ink-2); margin: 0 0 12px; }
 .contact--box { margin-top: 16px; padding-top: 14px; }
 .contact--box p { font-size: 14.5px; }
-.contact__btn, .author-card a.contact__btn { display: inline-block; font: 600 14.5px/1 var(--sans); color: var(--ink) !important; text-decoration: none !important; padding: 10px 16px; border: 1px solid var(--ink); border-radius: 6px; transition: background .2s, color .2s; }
-.contact__btn:hover, .author-card a.contact__btn:hover { background: var(--ink); color: var(--surface) !important; }
+.contact__btn, .author-card a.contact__btn { display: inline-block; font: 600 14.5px/1 var(--sans); color: var(--ink) !important; text-decoration: none !important; padding: 10px 16px; background: var(--sunken); border: 1px solid var(--rule); border-radius: 6px; transition: background .2s, border-color .2s; }
+.contact__btn:hover, .author-card a.contact__btn:hover { background: color-mix(in srgb, var(--ink) 10%, var(--sunken)); border-color: color-mix(in srgb, var(--ink) 18%, var(--rule)); }
 .prose .contact__btn { text-decoration: none; }
 
 /* <picture> wrappers from the image pipeline should not change layout */
