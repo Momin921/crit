@@ -547,3 +547,6 @@ picture { display: contents; }
 .footer__me { display: inline-flex; align-items: center; gap: 10px; }
 .footer__li { display: inline-flex; color: #0A66C2; transition: opacity .2s; }
 .footer__li:hover { opacity: .8; }
+
+/* Post contact (replaces author card) */
+.post-contact { margin-top: 32px; }

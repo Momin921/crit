@@ -58,13 +58,9 @@ bodyClass: is-post
       </button>
     </div>
 
-    <div class="author-card">
-      <img eleventy:ignore src="{{ site.author.avatar }}" alt="" width="72" height="72" loading="lazy">
-      <div>
-        <p class="author-card__name">{{ site.author.name }}</p>
-        <p class="author-card__bio">{{ site.author.bio }}</p>
-        <a class="contact__btn" href="mailto:{{ site.author.email }}?subject={{ ('על הפוסט: ' + title) | urlencode }}">כתבו לי על הפוסט</a>
-      </div>
+    <div class="post-contact">
+      <a class="contact__btn" href="mailto:{{ site.author.email }}?subject={{ ('על הפוסט: ' + title) | urlencode }}">כתבו לי על הפוסט</a>
+    </div>
     </div>
 
     {%- set nb = collections.posts | neighbors(page.url) %}
