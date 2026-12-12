@@ -508,5 +508,5 @@ button { font: inherit; color: inherit; }
 }
 
 /* Text links ("עוד עליי", "לכל הפרקים"...): ink with a blue underline */
-.text-link, .about-box__more, .podcast-box a, .more-link a, .author-card a { color: var(--ink) !important; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; transition: text-decoration-color .2s, color .2s; }
+.text-link, .about-box__more, .podcast-box a, .more-link a, .author-card a { color: var(--ink) !important; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 5px; transition: text-decoration-color .2s, color .2s; }
 .text-link:hover, .about-box__more:hover, .podcast-box a:hover, .more-link a:hover, .author-card a:hover { color: var(--accent-ink) !important; }

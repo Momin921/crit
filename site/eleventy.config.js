@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
+import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 // Eleventy config for crit.blog
 const HE_MONTHS = ["בינואר","בפברואר","במרץ","באפריל","במאי","ביוני","ביולי","באוגוסט","בספטמבר","באוקטובר","בנובמבר","בדצמבר"];
 
@@ -10,6 +11,17 @@ function stripTags(html = "") {
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
+  // Every <img> becomes a sharp, light <picture>: AVIF + WebP in several sizes, never upscaled.
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ["webp", "auto"],
+    widths: [480, 960, 1600],
+    urlPath: "/img/",
+    outputDir: "./_site/img/",
+    failOnError: false,
+    htmlOptions: { imgAttributes: { loading: "lazy", decoding: "async", sizes: "(max-width: 700px) 100vw, 800px" } },
+    sharpWebpOptions: { quality: 80 },
+    cacheOptions: { duration: "30d" },
+  });
   eleventyConfig.addPassthroughCopy({ "src/media": "media" });
 
   // --- Collections -------------------------------------------------------
