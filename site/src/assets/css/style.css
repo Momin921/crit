@@ -473,11 +473,12 @@ button { font: inherit; color: inherit; }
 }
 
 /* "Published in ..." — links to the original publication */
-.pub { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 5px; font: 500 12.5px/1 var(--sans); color: var(--accent-ink); padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--accent) 9%, transparent); white-space: nowrap; transition: background .2s, border-color .2s; }
-.pub span { font-size: 11px; color: var(--accent-ink); transition: transform .2s; }
-.pub:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.pub { position: relative; z-index: 2; display: inline-flex; align-items: baseline; gap: 3px; color: var(--accent-ink); font-weight: 500; white-space: nowrap; }
+.pub span { font-size: .85em; transition: transform .2s; }
+.pub:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pub:hover span { transform: translate(-2px, -2px); }
-.meta--row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.meta--row .pub::before { content: "·"; color: var(--muted); font-weight: 400; margin-inline-end: 6px; }
+.meta--row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
 .article__pub { margin-top: 18px; }
 
 /* Whole row / card is clickable through its title link */
