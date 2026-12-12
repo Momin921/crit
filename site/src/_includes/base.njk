@@ -10,7 +10,7 @@
   <meta name="description" content="{{ pageDesc | truncate(180) }}">
   <link rel="canonical" href="{{ canonical }}">
   <meta property="og:site_name" content="{{ site.title }}">
-  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:title" content="{{ title if (title and page.url != '/') else (site.title + ' · ' + site.tagline) }}">
   <meta property="og:description" content="{{ pageDesc | truncate(180) }}">
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:locale" content="he_IL">
