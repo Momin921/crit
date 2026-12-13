@@ -28,7 +28,7 @@ bodyClass: is-home
           <div class="row__text">
             {%- if p.data.categories %}<p class="kicker" style="--dot: {{ p.data.categories[0] | catColor }}">{{ p.data.categories[0] }}</p>{% endif %}
             <h3 class="row__title" {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}><a class="stretch" href="{{ p.url }}">{{ p.data.title | safe }}</a></h3>
-            <p class="row__excerpt">{{ p | excerptOf }}</p>
+            <p class="row__excerpt" {% if p.data.title | isLatin %}lang="en" dir="ltr"{% endif %}>{{ p | excerptOf }}</p>
             <p class="meta meta--row"><span><time datetime="{{ p.date | isoDate }}">{{ p.date | heDate }}</time> · {{ p.content | readingTime }} min</span>{% set pubData = (p.data.published_in or false) %}{% include "pub.njk" %}</p>
           </div>
           {%- if p.data.featured_image %}<div class="row__media" style="view-transition-name: {{ p.url | vt }}"><img src="{{ p.data.featured_image }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
@@ -43,7 +43,7 @@ bodyClass: is-home
     <section class="about-box">
       <img eleventy:ignore src="{{ site.author.avatar }}" alt="{{ site.author.name }}" width="96" height="96">
       <h2>ברוכים הבאים לקריט</h2>
-      <p>{{ site.author.bio }}</p>
+      <p>{{ site.author.bioShort }}</p>
       <a class="about-box__more" href="/about/">אודות</a>
       <div class="contact contact--box"><p>יש לכם הערה, רעיון או הצעה? אשמח לשמוע.</p><a class="contact__btn" href="{{ site.author.contact }}">כתבו לי</a></div>
     </section>

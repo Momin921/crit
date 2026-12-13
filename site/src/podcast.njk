@@ -13,8 +13,12 @@ eleventyComputed:
   <header class="pod__hero">
     <img eleventy:ignore class="pod__cover" src="{{ podcast.cover }}" alt="עטיפת הפודקאסט 1030" width="180" height="180">
     <div>
-      <p class="pod__eyebrow">פודקאסט</p>
-      <h1 class="pod__title"><span dir="ltr">10<i>30</i></span> {% if view.series %}· {{ view.series.name }}{% endif %}</h1>
+      {%- if view.series %}
+      <p class="pod__eyebrow"><span dir="ltr">10<i>30</i></span> · הפודקאסט</p>
+      <h1 class="pod__title">{{ view.series.name }}</h1>
+      {%- else %}
+      <h1 class="pod__title">הפודקאסט</h1>
+      {%- endif %}
       {%- if not view.series %}{% for para in podcast.intro %}<p class="pod__intro">{{ para }}</p>{% endfor %}{% endif %}
       <a class="pod__spotify" href="{{ podcast.spotify }}" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.6.6 0 0 1-.9.2c-2.4-1.5-5.4-1.8-9-1a.6.6 0 1 1-.3-1.2c3.9-.9 7.2-.5 9.9 1.1.3.2.4.6.3.9Zm1.2-2.7a.8.8 0 0 1-1 .3c-2.7-1.7-6.9-2.2-10.2-1.2a.8.8 0 1 1-.4-1.5c3.7-1.1 8.4-.6 11.4 1.3.4.2.5.7.2 1.1Zm.1-2.8C14.7 9 9.4 8.8 6.3 9.7a.9.9 0 1 1-.5-1.8c3.5-1.1 9.4-.9 13 1.3a.9.9 0 0 1-.9 1.7Z"/></svg>
@@ -35,9 +39,11 @@ eleventyComputed:
     <li class="episode reveal">
       {%- if e.cover %}<img eleventy:ignore class="episode__cover" src="{{ e.cover }}" alt="" width="180" height="180" loading="lazy">{% endif %}
       <div class="episode__text">
-        <p class="kicker">{{ e.seriesName }} · {{ e.topic }}</p>
-        <h2 class="episode__title">{{ e.title }}</h2>
-        <p class="meta">{{ e.date | heDate }} · {{ e.minutes }} min</p>
+        <div class="episode__head">
+          <p class="kicker">{{ e.seriesName }} · {{ e.topic }}</p>
+          <h2 class="episode__title">{{ e.title }}</h2>
+          <p class="meta">{{ e.date | heDate }} · {{ e.minutes }} min</p>
+        </div>
         <p class="episode__desc">{{ e.description }}</p>
         <div class="episode__player">
           <iframe src="https://open.spotify.com/embed/episode/{{ e.spotify }}?theme=0" title="{{ e.title }}" height="80" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>

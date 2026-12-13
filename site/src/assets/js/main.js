@@ -20,6 +20,13 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Mobile menu
+  const menuBtn = $("[data-menu-toggle]");
+  const setMenu = (open) => { document.body.classList.toggle("menu-open", open); menuBtn?.setAttribute("aria-expanded", String(open)); };
+  menuBtn?.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+  $$(".nav__list a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
   // Fade content in as it reaches the viewport
   const reveals = $$(".reveal");
   if ("IntersectionObserver" in window && reveals.length) {
