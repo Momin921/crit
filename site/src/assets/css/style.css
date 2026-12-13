@@ -634,3 +634,5 @@ picture { display: contents; }
 @media (max-width: 760px) { .nav__logo { font-size: 40px; } }
 .masthead__brand .wordmark { line-height: .92; }
 .tagline { margin-top: 0; }
+/* whole-pixel dot so it renders as a perfect circle */
+.wordmark::after { width: round(.09em, 1px); height: round(.09em, 1px); }
