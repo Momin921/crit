@@ -5,42 +5,23 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/css/style.css?v={{ build.v }}">
 <style>
-  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #f6f6f7; }
-  .og { box-sizing: border-box; width: 1200px; height: 630px; display: grid; grid-template-columns: {{ "1fr 470px" if p and p.data.featured_image else "1fr" }}; background: #f6f6f7; color: #141417; }
-  .og__text { padding: 64px 72px 56px; display: flex; flex-direction: column; }
-  .og__kicker { display: flex; align-items: center; gap: 12px; font: 600 26px/1 "Heebo"; color: #3d3d44; }
-  .og__kicker::before { content: ""; width: 5px; height: 26px; border-radius: 2px; background: #2456e6; }
-  .og__title { margin: 30px 0 0; font: 700 {{ "50px" if (p and p.data.title.length > 85) else ("60px" if (p and p.data.title.length > 55) else "70px") }}/1.12 "Heebo"; letter-spacing: -.02em; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  .og__title[dir="ltr"] { font-family: "Inter Tight", "Heebo"; text-align: left; }
-  .og__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; direction: ltr; font: 500 24px/1 "Inter Tight", "Heebo"; color: #6c6c75; }
-  .og__logo { font: 400 64px/1 var(--logo-font); color: #141417; white-space: nowrap; }
-  .og__logo .logo-svg { height: .68em; width: auto; display: block; }
-  .og__logo i { display: inline-block; width: round(.09em, 1px); height: round(.09em, 1px); border-radius: 50%; background: #2456e6; margin-left: .11em; }
-  .og__img { position: relative; overflow: hidden; }
-  .og__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .og__home { justify-content: center; }
-  .og__home .og__logo { font-size: 190px; line-height: 1.1; }
-  .og__tag b { font-weight: 400; color: #2456e6; }
-  .og__home .og__tag { margin-top: 26px; font: 400 36px/1.3 "Inter Tight"; color: #3d3d44; direction: ltr; text-align: left; }
+  html, body { margin: 0; width: 400px; height: 400px; overflow: hidden; background: #f6f6f7; }
+  .sq { width: 400px; height: 400px; position: relative; display: grid; place-items: center; background: #f6f6f7; }
+  .sq img.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sq__logo { font-size: 150px; color: #141417; line-height: 0; }
+  .sq__logo .logo-svg { height: .68em; width: auto; display: block; }
+  .sq__tag { position: absolute; bottom: 98px; left: 0; right: 0; text-align: center; font: 400 21px/1 "Inter Tight"; color: #141417; direction: ltr; }
+  .sq__tag b { font-weight: 400; color: #2456e6; }
 </style>
 </head>
 <body>
-{%- if p %}
-<div class="og">
-  <div class="og__text">
-    {%- if p.data.categories and p.data.categories.length %}<div class="og__kicker">{{ p.data.categories[0] }}</div>{% endif %}
-    <h1 class="og__title" {% if p.data.title | isLatin %}dir="ltr"{% endif %}>{{ p.data.title | safe }}</h1>
-    <div class="og__foot"><span class="og__logo">{% include "logo.njk" %}</span><span>{{ site.author.name }} · {{ p.date | heDate }}</span></div>
-  </div>
-  {%- if p.data.featured_image %}<div class="og__img"><img src="{{ p.data.featured_image }}" alt=""></div>{% endif %}
-</div>
+<div class="sq">
+{%- if p and p.data.featured_image %}
+  <img class="cover" src="{{ p.data.featured_image }}" alt="">
 {%- else %}
-<div class="og">
-  <div class="og__text og__home" dir="ltr">
-    <span class="og__logo">{% include "logo.njk" %}</span>
-    <p class="og__tag" style="color:#141417">Think, Critique, Repeat<b>.</b><br><span style="color:#6c6c75;font-size:28px">{{ site.author.name }} · crit.blog</span></p>
-  </div>
-</div>
+  <span class="sq__logo">{% include "logo.njk" %}</span>
+  <p class="sq__tag">Think, Critique, Repeat<b>.</b></p>
 {%- endif %}
+</div>
 </body>
 </html>

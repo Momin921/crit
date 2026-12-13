@@ -16,13 +16,13 @@
   <meta property="og:locale" content="he_IL">
   <meta property="og:type" content="{{ 'article' if layout == 'post.njk' else 'website' }}">
   {%- set ogName = (page.url | vt) if layout == "post.njk" else "site" %}
-  <meta property="og:image" content="{{ ('/og/' + ogName + '.png') | absUrl(site.url) }}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="{{ ('/og/' + ogName + '-sq.png') | absUrl(site.url) }}">
+  <meta property="og:image:width" content="400">
+  <meta property="og:image:height" content="400">
+  <meta name="twitter:card" content="summary">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
   <link rel="icon" href="/assets/img/favicon.svg?v={{ build.v }}" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v={{ build.v }}">
   <link rel="preload" href="/assets/fonts/frank-ruhl-libre-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/heebo-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v={{ build.v }}">
