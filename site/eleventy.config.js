@@ -48,6 +48,7 @@ export default function (eleventyConfig) {
   // Dates are shown in English ("Sep 14, 2026")
   eleventyConfig.addFilter("heDate", (d) =>
     new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Jerusalem" }));
+  eleventyConfig.addFilter("encodeUri", (u) => encodeURI(decodeURI(u)));
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("year", (d) => new Date(d).getFullYear());
   eleventyConfig.addFilter("readingTime", (html) => {

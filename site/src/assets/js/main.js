@@ -149,6 +149,10 @@
       : `<li class="search__empty">לא נמצאו פוסטים</li>`;
   }
   $$("[data-search-open]").forEach((b) => b.addEventListener("click", openSearch));
+  // One Escape closes search, even while the search field has text
+  input?.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); dlg.close(); } });
+  // Clicking the dimmed backdrop closes it too
+  dlg?.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   input?.addEventListener("input", run);
   addEventListener("keydown", (e) => {
     if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName))) {

@@ -1,0 +1,17 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all %}{% if p.url and p.url.endsWith("/") and not p.url.startsWith("/og/") and not p.url.startsWith("/category/") and not p.url.startsWith("/podcast/") %}
+  <url><loc>{{ site.url }}{{ p.url | encodeUri }}</loc>{% if p.data.tags and "post" in p.data.tags %}{% endif %}{% if p.date %}<lastmod>{{ p.date | isoDate }}</lastmod>{% endif %}</url>
+{%- endif %}{% endfor %}
+  <url><loc>{{ site.url }}/podcast/</loc></url>
+{%- for s in podcast.series %}
+  <url><loc>{{ site.url }}/podcast/{{ s.slug }}/</loc></url>
+{%- endfor %}
+{%- for c in collections.categories %}
+  <url><loc>{{ site.url }}{{ c.name | catUrl | encodeUri }}</loc></url>
+{%- endfor %}
+</urlset>

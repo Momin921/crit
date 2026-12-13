@@ -643,3 +643,13 @@ picture { display: contents; }
 .masthead__brand .wordmark { display: inline-block; }
 .nav__logo .logo-svg, .footer .logo-svg { height: .68em; }
 .masthead__brand .tagline { margin-top: 9px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* 404 */
+.notfound { padding-top: 72px; padding-bottom: 96px; }
+.notfound__code { font: 400 96px/1 "DM Serif Display", serif; color: var(--accent); margin-bottom: 8px; }
+.notfound__text { font: 400 19px/1.7 var(--serif); color: var(--ink-2); margin: 6px 0 22px; max-width: 34em; }
+/* ---- Health-check fixes (Dec 2026) ---- */
+.masthead__brand .wordmark { font-size: 74px; }
+.prose h2 { margin-bottom: .45em; }
+.prose h3 { margin-bottom: .4em; }
+.search__box input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
