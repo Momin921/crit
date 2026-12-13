@@ -657,3 +657,20 @@ picture { display: contents; }
 .prose figure img, .prose > p > img { border-radius: 10px; box-shadow: 0 0 0 1px var(--rule); background: var(--surface); }
 .prose figcaption { text-align: right; font-size: 13.5px; margin-top: 10px; padding-right: 12px; border-right: 2px solid var(--accent); line-height: 1.5; }
 .prose figure.aligncenter figcaption, .prose figcaption[style*="center"] { text-align: right; }
+/* =========================================================
+   Logo sizing, final (pixel-exact so edges stay crisp)
+   Whole-pixel boxes, no fractional translate, a touch more ink
+   at small sizes so the hairlines never drop below a pixel.
+   ========================================================= */
+.wordmark .logo-svg { display: block; height: 27px; width: 60px; shape-rendering: geometricPrecision; }
+.wordmark .logo-ink { stroke-width: 18; }
+.masthead__brand .wordmark .logo-svg { height: 52px; width: 115px; }
+.masthead__brand .wordmark .logo-ink { stroke-width: 12; }
+.footer .wordmark .logo-svg, .wordmark--small .logo-svg { height: 30px; width: 66px; }
+.nav__logo { top: 0; bottom: 0; translate: none; display: flex; align-items: center; }
+@media (max-width: 760px) {
+  .nav__logo { left: 0; right: 0; width: 60px; margin: 0 auto; translate: none; }
+}
+.masthead__brand .wordmark .logo-svg { width: 114px; }
+.wordmark .logo-svg circle { r: 54px; }
+.masthead__brand .wordmark .logo-svg circle { r: 47px; }
