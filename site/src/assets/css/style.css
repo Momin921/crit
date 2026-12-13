@@ -636,3 +636,10 @@ picture { display: contents; }
 .tagline { margin-top: 0; }
 /* whole-pixel dot so it renders as a perfect circle */
 .wordmark::after { width: round(.09em, 1px); height: round(.09em, 1px); }
+/* Logo as vector outlines (crisp at any size, no font loading) */
+.wordmark::after { content: none; }
+.wordmark { line-height: 0; padding: 0; }
+.wordmark .logo-svg { height: .68em; width: auto; display: block; }
+.masthead__brand .wordmark { display: inline-block; }
+.nav__logo .logo-svg, .footer .logo-svg { height: .68em; }
+.masthead__brand .tagline { margin-top: 9px; }

@@ -24,7 +24,6 @@
   <link rel="icon" href="/assets/img/favicon.svg?v={{ build.v }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/frank-ruhl-libre-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/allura-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/heebo-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v={{ build.v }}">
   <script>
@@ -39,14 +38,14 @@
 
   <header class="masthead">
     <div class="masthead__brand">
-      <a href="/" class="wordmark" aria-label="Crit, לדף הבית">Crit</a>
+      <a href="/" class="wordmark" aria-label="Crit, לדף הבית">{% include "logo.njk" %}</a>
       <p class="tagline" lang="en" dir="ltr">Think, Critique, Repeat<span class="tdot">.</span></p>
     </div>
     <nav class="nav" aria-label="ניווט ראשי">
       <button class="icon-btn nav__menu" data-menu-toggle aria-expanded="false" aria-controls="nav-list" aria-label="תפריט">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
-      <a href="/" class="nav__logo wordmark" aria-label="Crit, לדף הבית">Crit</a>
+      <a href="/" class="nav__logo wordmark" aria-label="Crit, לדף הבית">{% include "logo.njk" %}</a>
       <ul class="nav__list" id="nav-list">
         <li><a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>ראשי</a></li>
         {%- for item in site.nav %}
@@ -74,7 +73,7 @@
   <footer class="footer" dir="ltr" lang="en">
     <div class="footer__inner">
       <div class="footer__brand">
-        <a href="/" class="wordmark wordmark--small">Crit</a>
+        <a href="/" class="wordmark wordmark--small" aria-label="Crit, לדף הבית">{% include "logo.njk" %}</a>
         <p>{{ site.descriptionEn }}</p>
       </div>
       <ul class="footer__links">

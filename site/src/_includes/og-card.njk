@@ -14,6 +14,7 @@
   .og__title[dir="ltr"] { font-family: "Inter Tight", "Heebo"; text-align: left; }
   .og__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; direction: ltr; font: 500 24px/1 "Inter Tight", "Heebo"; color: #6c6c75; }
   .og__logo { font: 400 64px/1 var(--logo-font); color: #141417; white-space: nowrap; }
+  .og__logo .logo-svg { height: .68em; width: auto; display: block; }
   .og__logo i { display: inline-block; width: round(.09em, 1px); height: round(.09em, 1px); border-radius: 50%; background: #2456e6; margin-left: .11em; }
   .og__img { position: relative; overflow: hidden; }
   .og__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -29,14 +30,14 @@
   <div class="og__text">
     {%- if p.data.categories and p.data.categories.length %}<div class="og__kicker">{{ p.data.categories[0] }}</div>{% endif %}
     <h1 class="og__title" {% if p.data.title | isLatin %}dir="ltr"{% endif %}>{{ p.data.title | safe }}</h1>
-    <div class="og__foot"><span class="og__logo">Crit<i></i></span><span>{{ site.author.name }} · {{ p.date | heDate }}</span></div>
+    <div class="og__foot"><span class="og__logo">{% include "logo.njk" %}</span><span>{{ site.author.name }} · {{ p.date | heDate }}</span></div>
   </div>
   {%- if p.data.featured_image %}<div class="og__img"><img src="{{ p.data.featured_image }}" alt=""></div>{% endif %}
 </div>
 {%- else %}
 <div class="og">
   <div class="og__text og__home" dir="ltr">
-    <span class="og__logo">Crit<i></i></span>
+    <span class="og__logo">{% include "logo.njk" %}</span>
     <p class="og__tag" style="color:#141417">Think, Critique, Repeat<b>.</b><br><span style="color:#6c6c75;font-size:28px">{{ site.author.name }} · crit.blog</span></p>
   </div>
 </div>
