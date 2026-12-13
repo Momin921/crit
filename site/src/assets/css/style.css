@@ -616,12 +616,12 @@ picture { display: contents; }
 }
 @media (max-width: 640px) { .episode__head { align-self: center; } .episode__title { font-size: 21px; } }
 
+:root { --logo-font: "Allura", "Snell Roundhand", cursive; }
 /* =========================================================
    Logo (Dec 2026): Allura script, round blue dot, black tagline
    ========================================================= */
 .wordmark {
-  font: 400 64px/1 "Allura", "Snell Roundhand", cursive; letter-spacing: 0;
-  -webkit-text-stroke: .012em currentColor; padding: 0 .06em;
+  font: 400 64px/1 var(--logo-font); letter-spacing: 0; padding: 0 .06em;
 }
 .wordmark::after {
   content: ""; display: inline-block; width: .085em; height: .085em; border-radius: 50%;
