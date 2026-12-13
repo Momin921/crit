@@ -16,9 +16,9 @@
   <meta property="og:locale" content="he_IL">
   <meta property="og:type" content="{{ 'article' if layout == 'post.njk' else 'website' }}">
   {%- set ogName = (page.url | vt) if layout == "post.njk" else "site" %}
-  <meta property="og:image" content="{{ ('/og/' + ogName + '-sq.png') | absUrl(site.url) }}">
-  <meta property="og:image:width" content="400">
-  <meta property="og:image:height" content="400">
+  <meta property="og:image" content="{{ ('/og/' + ogName + '-s.png') | absUrl(site.url) }}">
+  <meta property="og:image:width" content="240">
+  <meta property="og:image:height" content="240">
   <meta name="twitter:card" content="summary">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
   <link rel="icon" href="/assets/img/favicon.svg?v={{ build.v }}" type="image/svg+xml">

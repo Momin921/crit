@@ -1,5 +1,5 @@
-// Renders every _site/og/*.html share card into a small square 400x400 PNG next to it
-// (small square images make WhatsApp and Facebook show a compact preview).
+// Renders every _site/og/*.html share card into a small square 240x240 PNG next to it
+// (images under 300px wide make WhatsApp and Facebook show the compact preview).
 // Run after `eleventy`: node scripts/og.mjs
 import { createServer } from "node:http";
 import { readFile, readdir, unlink } from "node:fs/promises";
@@ -27,7 +27,7 @@ const base = `http://localhost:${server.address().port}${PREFIX}`;
 
 const cards = (await readdir(join(ROOT, "og"))).filter((f) => f.endsWith(".html"));
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-const page = await browser.newPage({ viewport: { width: 400, height: 400 } });
+const page = await browser.newPage({ viewport: { width: 400, height: 400 }, deviceScaleFactor: 0.6 });
 for (const f of cards) {
   await page.goto(base + "og/" + f, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
