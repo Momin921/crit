@@ -674,3 +674,7 @@ picture { display: contents; }
 .masthead__brand .wordmark .logo-svg { width: 114px; }
 .wordmark .logo-svg circle { r: 54px; }
 .masthead__brand .wordmark .logo-svg circle { r: 47px; }
+/* Contact links: underlined text, same family as the other text links */
+.contact__btn, .author-card a.contact__btn { background: none; border: 0; border-radius: 0; padding: 0 0 3px; font: 500 15.5px/1.4 var(--sans); border-bottom: 1px solid var(--accent); }
+.contact__btn:hover, .author-card a.contact__btn:hover { background: none; border-color: var(--accent); color: var(--accent) !important; }
+button.contact__btn { cursor: pointer; }
