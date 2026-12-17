@@ -704,17 +704,10 @@ button.contact__btn { cursor: pointer; }
 .nav__mati-item, .nav__mati, .nav__mati img { flex: none; }
 .nav__list a.nav__mati { height: 34px; padding: 0 11px; }
 .nav__mati img { height: 24px; width: 45px; }
-@media (max-width: 1060px) and (min-width: 761px) {
-  .nav__list { padding-inline: 80px; }
-  .nav__list a { padding: 12px 8px; font-size: 14.5px; }
-  .nav__mati-item { margin-inline-start: 4px; }
-  .nav__list a.nav__mati { height: 30px; padding: 0 9px; }
-  .nav__mati img { height: 21px; width: 40px; }
-}
-@media (max-width: 860px) and (min-width: 761px) {
-  .nav__list { padding-inline: 74px; }
-  .nav__list a { padding: 12px 5px; font-size: 14px; }
-}
-@media (max-width: 800px) and (min-width: 761px) { .nav__list a { padding: 12px 4px; font-size: 13.5px; } }
-@media (max-width: 1060px) and (min-width: 761px) { .is-scrolled .nav__list { padding-inline: 80px; } }
-@media (max-width: 860px) and (min-width: 761px) { .is-scrolled .nav__list { padding-inline: 74px; } }
+/* Mati: sidebar only */
+.mati-box a { border-bottom: 0; padding-bottom: 0; gap: 12px; }
+.mati-box__text { border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
+.mati-box__btn { display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 9px; border-radius: 9px; background: #16675A; transition: background .2s; flex: none; }
+.mati-box a:hover .mati-box__btn { background: #0A3A34; }
+.mati-box .mati-box__btn img { display: block; height: 21px; width: 40px; border-radius: 0; }
+.mati-box__btn { position: relative; top: -2px; }

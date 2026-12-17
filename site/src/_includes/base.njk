@@ -56,7 +56,6 @@
         <li><a href="{{ href }}" {% if page.url == href %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {%- endfor %}
         <li><a class="nav__podcast" href="{{ site.podcast.url }}" {% if page.url == site.podcast.url %}aria-current="page"{% endif %}><b>10<i>30</i></b> הפודקאסט</a></li>
-        <li class="nav__mati-item"><a class="nav__mati" href="{{ site.mati.url }}" target="_blank" rel="noopener" aria-label="{{ site.mati.label }}"><img eleventy:ignore src="/assets/img/mati/mati-wordmark.svg" alt="מתי" width="49" height="26"></a></li>
       </ul>
       <div class="nav__tools">
         <button class="icon-btn" data-search-open aria-label="חיפוש">
