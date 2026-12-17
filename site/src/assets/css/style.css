@@ -678,3 +678,43 @@ picture { display: contents; }
 .contact__btn, .author-card a.contact__btn { background: none; border: 0; border-radius: 0; padding: 0 0 3px; font: 500 15.5px/1.4 var(--sans); border-bottom: 1px solid var(--accent); }
 .contact__btn:hover, .author-card a.contact__btn:hover { background: none; border-color: var(--accent); color: var(--accent) !important; }
 button.contact__btn { cursor: pointer; }
+
+/* =========================================================
+   Matica (Dec 2026): button in the menu, note in the sidebar
+   ========================================================= */
+.nav__mati-item { display: flex; align-items: center; margin-inline-start: 8px; }
+.nav__list a.nav__mati {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; padding: 0 12px; margin: 0; border-radius: 10px;
+  background: #16675A; border: 0; transition: background .2s;
+}
+.nav__list a.nav__mati:hover { background: #0A3A34; }
+.nav__list a.nav__mati::after { content: none; }
+.nav__mati img { display: block; height: 26px; width: 49px; }
+@media (max-width: 760px) {
+  .menu-open .nav__list li.nav__mati-item { padding: 14px 0 4px; margin: 0; }
+  .menu-open .nav__list a.nav__mati { height: 40px; padding: 0 14px; border-bottom: 0; }
+  .menu-open .nav__list a.nav__mati img { height: 28px; width: 53px; }
+}
+.mati-box { border-top: 1px solid var(--rule); padding-top: 22px; }
+.mati-box p { font: 400 16px/1.65 var(--serif); color: var(--ink-2); margin: 0 0 12px; }
+.mati-box a { display: inline-flex; align-items: center; gap: 8px; font: 500 15.5px/1.4 var(--sans); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
+.mati-box a:hover { color: var(--accent); }
+.mati-box img { border-radius: 5px; }
+.nav__mati-item, .nav__mati, .nav__mati img { flex: none; }
+.nav__list a.nav__mati { height: 34px; padding: 0 11px; }
+.nav__mati img { height: 24px; width: 45px; }
+@media (max-width: 1060px) and (min-width: 761px) {
+  .nav__list { padding-inline: 80px; }
+  .nav__list a { padding: 12px 8px; font-size: 14.5px; }
+  .nav__mati-item { margin-inline-start: 4px; }
+  .nav__list a.nav__mati { height: 30px; padding: 0 9px; }
+  .nav__mati img { height: 21px; width: 40px; }
+}
+@media (max-width: 860px) and (min-width: 761px) {
+  .nav__list { padding-inline: 74px; }
+  .nav__list a { padding: 12px 5px; font-size: 14px; }
+}
+@media (max-width: 800px) and (min-width: 761px) { .nav__list a { padding: 12px 4px; font-size: 13.5px; } }
+@media (max-width: 1060px) and (min-width: 761px) { .is-scrolled .nav__list { padding-inline: 80px; } }
+@media (max-width: 860px) and (min-width: 761px) { .is-scrolled .nav__list { padding-inline: 74px; } }

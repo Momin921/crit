@@ -42,5 +42,9 @@
   "social": {
     "linkedin": "https://www.linkedin.com/in/menashe-aivas-bb4321186/"
   },
-  "descriptionEn": "Essays by Menashe Aivas on public policy, law, economics, the Middle East and technology."
+  "descriptionEn": "Essays by Menashe Aivas on public policy, law, economics, the Middle East and technology.",
+  "mati": {
+    "url": "https://matica.co.il",
+    "label": "מתי, מורה פרטי למתמטיקה"
+  }
 }
