@@ -721,3 +721,4 @@ button.contact__btn { cursor: pointer; }
 [data-theme="dark"] .mati-box a:hover { color: #3FA58F; }
 @media (max-width: 960px) { .topics { grid-column: auto; } }
 @media (max-width: 960px) { .sidebar { align-items: start; } }
+.mati-box p { font-family: var(--sans); font-size: 15.5px; line-height: 1.7; }
