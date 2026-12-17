@@ -722,3 +722,13 @@ button.contact__btn { cursor: pointer; }
 @media (max-width: 960px) { .topics { grid-column: auto; } }
 @media (max-width: 960px) { .sidebar { align-items: start; } }
 .mati-box p { font-family: var(--sans); font-size: 15.5px; line-height: 1.7; }
+/* Color rule (unified):
+   ink    = titles, reading text, action links, brand lockup
+   ink-2  = secondary text, labels, navigation at rest (nav, TOC, topics)
+   muted  = metadata (dates, counts, section labels, captions, small print)
+   accent = in-text links; hover for action links and titles
+   logos keep their own colors */
+.toc__list a { color: var(--ink-2); }
+.topics a { color: var(--ink-2); }
+.topics a:hover { color: var(--ink); }
+.text-link:hover, .about-box__more:hover, .podcast-box a:hover, .more-link a:hover, .author-card a:hover { color: var(--accent) !important; }
