@@ -711,3 +711,13 @@ button.contact__btn { cursor: pointer; }
 .mati-box a:hover .mati-box__btn { background: #0A3A34; }
 .mati-box .mati-box__btn img { display: block; height: 21px; width: 40px; border-radius: 0; }
 .mati-box__btn { position: relative; top: -2px; }
+/* Sidebar slimmer, fewer blocks */
+@media (min-width: 961px) { .home { grid-template-columns: minmax(0, 1fr) 296px; } }
+.about-box__links { display: flex; gap: 22px; margin: 12px 0 0; }
+.about-box__links .about-box__more { margin-top: 0; }
+.mati-box__text { border-bottom-color: #16675A; }
+.mati-box a:hover { color: #16675A; }
+[data-theme="dark"] .mati-box__text { border-bottom-color: #3FA58F; }
+[data-theme="dark"] .mati-box a:hover { color: #3FA58F; }
+@media (max-width: 960px) { .topics { grid-column: auto; } }
+@media (max-width: 960px) { .sidebar { align-items: start; } }

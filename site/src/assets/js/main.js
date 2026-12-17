@@ -162,3 +162,25 @@
   });
   dlg?.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 })();
+
+// Sidebar: stick only as far as it fits on screen (taller sidebars scroll to their end, then stick)
+(() => {
+  const side = document.querySelector('.sidebar');
+  if (!side) return;
+  const fit = () => {
+    const top = 78, gap = 24;
+    const over = side.offsetHeight + top + gap - window.innerHeight;
+    side.style.top = (over > 0 ? top - over : top) + 'px';
+  };
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+
+// Post hero: never stretch an image beyond its original width
+(() => {
+  const fig = document.querySelector('.article__hero');
+  const img = fig && fig.querySelector('img');
+  const w = img && parseInt(img.getAttribute('width'), 10);
+  if (w && w < 1040) fig.style.maxWidth = w + 'px';
+})();

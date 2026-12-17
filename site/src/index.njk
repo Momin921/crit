@@ -45,8 +45,7 @@ bodyClass: is-home
       <img eleventy:ignore src="{{ site.author.avatar }}" alt="{{ site.author.name }}" width="96" height="96">
       <h2>ברוכים הבאים לקריט</h2>
       <p>{{ site.author.bioShort }}</p>
-      <a class="about-box__more" href="/about/">אודות</a>
-      <div class="contact contact--box"><p>יש לכם הערה, רעיון או הצעה? אשמח לשמוע.</p><a class="contact__btn" href="{{ site.author.contact }}">כתבו לי</a></div>
+      <p class="about-box__links"><a class="about-box__more" href="/about/">אודות</a><a class="about-box__more" href="{{ site.author.contact }}">כתבו לי</a></p>
     </section>
 
     <section class="podcast-box">
@@ -71,10 +70,5 @@ bodyClass: is-home
         {%- endfor %}
       </ul>
     </section>
-
-    <a class="rss-box" href="/feed.xml">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-2-7v3a8 8 0 0 1 8 8h3A11 11 0 0 0 3 10Zm0-6v3a14 14 0 0 1 14 14h3A17 17 0 0 0 3 4Z"/></svg>
-      לעקוב ב-RSS
-    </a>
   </aside>
 </div>
